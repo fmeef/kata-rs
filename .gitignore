@@ -1,1 +1,5 @@
 /target
+.DS_Store
+.zed/
+rust_lib_kata/tmp/
+test.sql

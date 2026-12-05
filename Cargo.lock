@@ -2832,6 +2832,7 @@ dependencies = [
  "env_logger",
  "log",
  "rust_lib_kata",
+ "serde",
  "serde_json",
  "sqlx",
  "tokio",

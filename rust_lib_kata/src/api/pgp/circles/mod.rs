@@ -343,7 +343,7 @@ impl PgpApp {
             .unwrap_or_else(|_| MaybeCert::Fingerprint { fpr: v.clone() })
     }
 
-    pub fn fill_missing_cards(&self, parent: CircleHandle) -> anyhow::Result<()> {
+    pub fn fill_missing_cards(&self, parent: &CircleHandle) -> anyhow::Result<()> {
         let ids = self.get_db().get_missing_ids_for_parent(
             &parent.id.fingerprint(),
             parent.circle_type.get_type_str(),

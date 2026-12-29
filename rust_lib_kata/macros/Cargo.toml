@@ -7,6 +7,6 @@ edition = "2021"
 proc-macro = true
 
 [dependencies]
-convert_case = "0.6.0"
+convert_case = "0.12.0"
 quote = "1.0.37"
-syn = "2.0.89"
+syn = "3"

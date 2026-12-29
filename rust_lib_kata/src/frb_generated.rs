@@ -53,6 +53,7 @@ use crate::api::pgp::PgpServiceTrait;
 use crate::api::pgp::*;
 use crate::api::PgpAppTrait;
 use crate::api::*;
+use crate::circles::*;
 use crate::error::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
 use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
@@ -66,7 +67,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.14.0-beta.2";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -470591731;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1289548509;
 
 // Section: executor
 
@@ -235,29 +236,41 @@ fn wire__crate__api__pgp__circles__app__CircleApp_add_circle_or_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleApp>,
             >>::sse_decode(&mut deserializer);
-            let api_circle = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
+            let api_circle = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
             let api_tag = <crate::api::pgp::circles::app::MemberTag>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
                         let mut api_that_guard = None;
+                        let mut api_circle_guard = None;
                         let decode_indices_ =
                             flutter_rust_bridge::for_generated::lockable_compute_decode_order(
-                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                    &api_that, 0, true,
-                                )],
+                                vec![
+                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                        &api_that, 0, true,
+                                    ),
+                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                        &api_circle,
+                                        1,
+                                        false,
+                                    ),
+                                ],
                             );
                         for i in decode_indices_ {
                             match i {
                                 0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                                1 => api_circle_guard = Some(api_circle.lockable_decode_sync_ref()),
                                 _ => unreachable!(),
                             }
                         }
                         let mut api_that_guard = api_that_guard.unwrap();
+                        let api_circle_guard = api_circle_guard.unwrap();
                         let output_ok = crate::api::pgp::circles::app::CircleApp::add_circle_or(
                             &mut *api_that_guard,
-                            &api_circle,
+                            &*api_circle_guard,
                             api_tag,
                         )?;
                         std::result::Result::Ok(output_ok)
@@ -902,64 +915,6 @@ fn wire__crate__api__pgp__circles__app__CircleApp_is_member_impl(
                             &*api_that_guard,
                             &*api_user_guard,
                         ))?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__app__CircleApp_iter_members_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "CircleApp_iter_members",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleApp>,
-            >>::sse_decode(&mut deserializer);
-            let api_sink =
-                <StreamSink<CircleEntry, flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(
-                    &mut deserializer,
-                );
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let mut api_that_guard = None;
-                    let decode_indices_ =
-                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                &api_that, 0, false,
-                            ),
-                        ]);
-                    for i in decode_indices_ {
-                        match i {
-                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                            _ => unreachable!(),
-                        }
-                    }
-                    let api_that_guard = api_that_guard.unwrap();
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::pgp::circles::app::CircleApp::iter_members(
-                            &*api_that_guard,
-                            api_sink,
-                        );
-                    })?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -2208,8 +2163,7 @@ fn wire__crate__api__pgp__circles__CircleEntry_auto_accessor_set_content_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleEntry>,
             >>::sse_decode(&mut deserializer);
-            let api_content =
-                <Option<crate::api::pgp::circles::CircleOr>>::sse_decode(&mut deserializer);
+            let api_content = <Option<CircleOr>>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -2920,6 +2874,840 @@ fn wire__crate__api__db__store__CircleMembersData_update_impl(
                             &*api_that_guard,
                             &*api_conn_guard,
                         )?;
+                        std::result::Result::Ok(output_ok)
+                    })(),
+                )
+            }
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_add_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_add",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            let api_circle = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            let api_tag = <crate::api::pgp::circles::app::MemberTag>::sse_decode(&mut deserializer);
+            let api_db = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpApp>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || {
+                        let mut api_that_guard = None;
+                        let mut api_circle_guard = None;
+                        let mut api_db_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![
+                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                        &api_that, 0, true,
+                                    ),
+                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                        &api_circle,
+                                        1,
+                                        false,
+                                    ),
+                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                        &api_db, 2, false,
+                                    ),
+                                ],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                                1 => api_circle_guard = Some(api_circle.lockable_decode_sync_ref()),
+                                2 => api_db_guard = Some(api_db.lockable_decode_sync_ref()),
+                                _ => unreachable!(),
+                            }
+                        }
+                        let mut api_that_guard = api_that_guard.unwrap();
+                        let api_circle_guard = api_circle_guard.unwrap();
+                        let api_db_guard = api_db_guard.unwrap();
+                        let output_ok = crate::circles::CircleOr::add(
+                            &mut *api_that_guard,
+                            &*api_circle_guard,
+                            api_tag,
+                            &*api_db_guard,
+                        )?;
+                        std::result::Result::Ok(output_ok)
+                    })(),
+                )
+            }
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_from_cert_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_from_cert",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_user_handle = <UserHandle>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::circles::CircleOr::from_cert(api_user_handle))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_get_id_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_get_id",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Ok::<_, ()>(crate::circles::CircleOr::get_id(&*api_that_guard))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_get_id_userhandle_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_get_id_userhandle",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Ok::<_, ()>(crate::circles::CircleOr::get_id_userhandle(
+                    &*api_that_guard,
+                ))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_get_member_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_get_member",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleHandle>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                (move || {
+                    let mut api_that_guard = None;
+                    let mut api_id_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_id, 1, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            1 => api_id_guard = Some(api_id.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let api_id_guard = api_id_guard.unwrap();
+                    let output_ok =
+                        crate::circles::CircleOr::get_member(&*api_that_guard, &*api_id_guard)?;
+                    std::result::Result::Ok(output_ok)
+                })(),
+            )
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_get_members_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_get_members",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        Ok::<_, ()>(crate::circles::CircleOr::get_members(&*api_that_guard))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_get_name_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_get_name",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Ok::<_, ()>(crate::circles::CircleOr::get_name(&*api_that_guard))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_get_owner_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_get_owner",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Ok::<_, ()>(crate::circles::CircleOr::get_owner(&*api_that_guard))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_get_type_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_get_type",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Ok::<_, ()>(crate::circles::CircleOr::get_type(&*api_that_guard))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_handle_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_handle",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Ok::<_, ()>(crate::circles::CircleOr::handle(&*api_that_guard))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_id_hex_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_id_hex",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Ok::<_, ()>(crate::circles::CircleOr::id_hex(&*api_that_guard))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_insert_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_insert",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            let api_db = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SqliteDb>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || {
+                        let mut api_that_guard = None;
+                        let mut api_db_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![
+                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                        &api_that, 0, false,
+                                    ),
+                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                        &api_db, 1, false,
+                                    ),
+                                ],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                                1 => api_db_guard = Some(api_db.lockable_decode_sync_ref()),
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let api_db_guard = api_db_guard.unwrap();
+                        let output_ok =
+                            crate::circles::CircleOr::insert(&*api_that_guard, &*api_db_guard)?;
+                        std::result::Result::Ok(output_ok)
+                    })(),
+                )
+            }
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_is_member_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_is_member",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            let api_user = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleHandle>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let mut api_that_guard = None;
+                    let mut api_user_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_user, 1, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            1 => api_user_guard = Some(api_user.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let api_user_guard = api_user_guard.unwrap();
+                    let output_ok = Ok::<_, ()>(crate::circles::CircleOr::is_member(
+                        &*api_that_guard,
+                        &*api_user_guard,
+                    ))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_to_db_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_to_db",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            let api_db = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SqliteDb>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || {
+                        let mut api_that_guard = None;
+                        let mut api_db_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![
+                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                        &api_that, 0, false,
+                                    ),
+                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                        &api_db, 1, false,
+                                    ),
+                                ],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                                1 => api_db_guard = Some(api_db.lockable_decode_sync_ref()),
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let api_db_guard = api_db_guard.unwrap();
+                        let output_ok =
+                            crate::circles::CircleOr::to_db(&*api_that_guard, &*api_db_guard)?;
+                        std::result::Result::Ok(output_ok)
+                    })(),
+                )
+            }
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_validate_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_validate",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::circles::CircleOr::validate(&*api_that_guard)?;
+                        std::result::Result::Ok(output_ok)
+                    })(),
+                )
+            }
+        },
+    )
+}
+fn wire__crate__circles__CircleOr_verify_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CircleOr_verify",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::circles::CircleOr::verify(&*api_that_guard)?;
                         std::result::Result::Ok(output_ok)
                     })(),
                 )
@@ -4300,64 +5088,6 @@ fn wire__crate__api__pgp__circles__circle__Circle_is_member_impl(
         },
     )
 }
-fn wire__crate__api__pgp__circles__circle__Circle_iter_members_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "Circle_iter_members",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Circle>,
-            >>::sse_decode(&mut deserializer);
-            let api_sink =
-                <StreamSink<CircleEntry, flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(
-                    &mut deserializer,
-                );
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let mut api_that_guard = None;
-                    let decode_indices_ =
-                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                &api_that, 0, false,
-                            ),
-                        ]);
-                    for i in decode_indices_ {
-                        match i {
-                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                            _ => unreachable!(),
-                        }
-                    }
-                    let api_that_guard = api_that_guard.unwrap();
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::pgp::circles::circle::Circle::iter_members(
-                            &*api_that_guard,
-                            api_sink,
-                        );
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
 fn wire__crate__api__pgp__circles__circle__Circle_to_db_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -5055,6 +5785,103 @@ let api_that_guard = Arc::new(api_that_guard);
                 )]));  std::result::Result::Ok(output_ok)
                     })())
                 } })
+}
+fn wire__crate__api__pgp__cert__MaybeCert_fingerprint_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "MaybeCert_fingerprint",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                (move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        crate::api::pgp::cert::MaybeCert::fingerprint(&*api_that_guard)?;
+                    std::result::Result::Ok(output_ok)
+                })(),
+            )
+        },
+    )
+}
+fn wire__crate__api__pgp__cert__MaybeCert_maybe_ids_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "MaybeCert_maybe_ids",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Ok::<_, ()>(crate::api::pgp::cert::MaybeCert::maybe_ids(
+                    &*api_that_guard,
+                ))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
 }
 fn wire__crate__api__pgp__circles__app__MaybeDeleted_member_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -6473,7 +7300,7 @@ fn wire__crate__api__PgpApp_create_circle_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpApp>,
             >>::sse_decode(&mut deserializer);
-            let api_keys = <Vec<crate::api::pgp::circles::CircleOr>>::sse_decode(&mut deserializer);
+            let api_keys = <Vec<CircleOr>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -6527,7 +7354,7 @@ fn wire__crate__api__PgpApp_create_circle_signed_impl(
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpApp>,
             >>::sse_decode(&mut deserializer);
             let api_author = <UserHandle>::sse_decode(&mut deserializer);
-            let api_keys = <Vec<crate::api::pgp::circles::CircleOr>>::sse_decode(&mut deserializer);
+            let api_keys = <Vec<CircleOr>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -7832,139 +8659,6 @@ fn wire__crate__api__PgpApp_is_stub_impl(
                         let api_that_guard = api_that_guard.unwrap();
                         let output_ok =
                             crate::api::PgpApp::is_stub(&*api_that_guard, &api_fingerprint)?;
-                        std::result::Result::Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__PgpApp_iter_certs_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "PgpApp_iter_certs", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
-            let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
-            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpApp>>>::sse_decode(&mut deserializer);
-let api_sink = <StreamSink< PgpCertWithIds,flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(&mut deserializer);deserializer.end(); move |context|  {
-                    transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>((move ||  {
-                        let mut api_that_guard = None;
-let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false)]);
-        for i in decode_indices_ {
-            match i {
-                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                _ => unreachable!(),
-            }
-        }
-        let api_that_guard = api_that_guard.unwrap();
- let output_ok = crate::api::PgpApp::iter_certs(&*api_that_guard, api_sink)?;   std::result::Result::Ok(output_ok)
-                    })())
-                } })
-}
-fn wire__crate__api__PgpApp_iter_certs_search_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "PgpApp_iter_certs_search", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
-            let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
-            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpApp>>>::sse_decode(&mut deserializer);
-let api_sink = <StreamSink< PgpCertWithIds,flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(&mut deserializer);
-let api_pattern = <String>::sse_decode(&mut deserializer);deserializer.end(); move |context|  {
-                    transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>((move ||  {
-                        let mut api_that_guard = None;
-let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false)]);
-        for i in decode_indices_ {
-            match i {
-                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                _ => unreachable!(),
-            }
-        }
-        let api_that_guard = api_that_guard.unwrap();
- let output_ok = crate::api::PgpApp::iter_certs_search(&*api_that_guard, api_sink, &api_pattern)?;   std::result::Result::Ok(output_ok)
-                    })())
-                } })
-}
-fn wire__crate__api__PgpApp_iter_certs_search_keyid_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "PgpApp_iter_certs_search_keyid", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
-            let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
-            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpApp>>>::sse_decode(&mut deserializer);
-let api_sink = <StreamSink< PgpCertWithIds,flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(&mut deserializer);
-let api_pattern = <String>::sse_decode(&mut deserializer);deserializer.end(); move |context|  {
-                    transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>((move ||  {
-                        let mut api_that_guard = None;
-let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false)]);
-        for i in decode_indices_ {
-            match i {
-                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                _ => unreachable!(),
-            }
-        }
-        let api_that_guard = api_that_guard.unwrap();
- let output_ok = crate::api::PgpApp::iter_certs_search_keyid(&*api_that_guard, api_sink, &api_pattern)?;   std::result::Result::Ok(output_ok)
-                    })())
-                } })
-}
-fn wire__crate__api__PgpApp_iter_fingerprints_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "PgpApp_iter_fingerprints",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpApp>,
-            >>::sse_decode(&mut deserializer);
-            let api_sink =
-                <StreamSink<String, flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(
-                    &mut deserializer,
-                );
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let mut api_that_guard = None;
-                        let decode_indices_ =
-                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
-                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                    &api_that, 0, false,
-                                )],
-                            );
-                        for i in decode_indices_ {
-                            match i {
-                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                                _ => unreachable!(),
-                            }
-                        }
-                        let api_that_guard = api_that_guard.unwrap();
-                        let output_ok =
-                            crate::api::PgpApp::iter_fingerprints(&*api_that_guard, api_sink)?;
                         std::result::Result::Ok(output_ok)
                     })(),
                 )
@@ -9689,8 +10383,7 @@ fn wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_set_certifications_
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpCertWithIds>,
             >>::sse_decode(&mut deserializer);
-            let api_certifications =
-                <Vec<crate::api::pgp::cert::MaybeCert>>::sse_decode(&mut deserializer);
+            let api_certifications = <Vec<MaybeCert>>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -9792,7 +10485,7 @@ fn wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_set_sigs_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpCertWithIds>,
             >>::sse_decode(&mut deserializer);
-            let api_sigs = <Vec<crate::api::pgp::cert::MaybeCert>>::sse_decode(&mut deserializer);
+            let api_sigs = <Vec<MaybeCert>>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -11480,112 +12173,6 @@ fn wire__crate__api__db__connection__SqliteDb_delete_circle_member_impl(
                         &api_id,
                         &api_ty,
                     )?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__db__connection__SqliteDb_fire_watcher_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "SqliteDb_fire_watcher",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SqliteDb>,
-            >>::sse_decode(&mut deserializer);
-            let api_table = <String>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let mut api_that_guard = None;
-                    let decode_indices_ =
-                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                &api_that, 0, false,
-                            ),
-                        ]);
-                    for i in decode_indices_ {
-                        match i {
-                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                            _ => unreachable!(),
-                        }
-                    }
-                    let api_that_guard = api_that_guard.unwrap();
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::db::connection::SqliteDb::fire_watcher(
-                            &*api_that_guard,
-                            &api_table,
-                        );
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__db__connection__SqliteDb_fire_watchers_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "SqliteDb_fire_watchers",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SqliteDb>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let mut api_that_guard = None;
-                    let decode_indices_ =
-                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                &api_that, 0, false,
-                            ),
-                        ]);
-                    for i in decode_indices_ {
-                        match i {
-                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                            _ => unreachable!(),
-                        }
-                    }
-                    let api_that_guard = api_that_guard.unwrap();
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::db::connection::SqliteDb::fire_watchers(&*api_that_guard);
-                    })?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -14636,61 +15223,6 @@ fn wire__crate__api__pgp__UserHandle_insert_impl(
         },
     )
 }
-fn wire__crate__api__pgp__UserHandle_iter_members_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "UserHandle_iter_members",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<UserHandle>,
-            >>::sse_decode(&mut deserializer);
-            let api_sink =
-                <StreamSink<CircleEntry, flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(
-                    &mut deserializer,
-                );
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let mut api_that_guard = None;
-                    let decode_indices_ =
-                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                &api_that, 0, false,
-                            ),
-                        ]);
-                    for i in decode_indices_ {
-                        match i {
-                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                            _ => unreachable!(),
-                        }
-                    }
-                    let api_that_guard = api_that_guard.unwrap();
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::pgp::UserHandle::iter_members(&*api_that_guard, api_sink);
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
 fn wire__crate__api__pgp__UserHandle_len_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -15098,688 +15630,6 @@ fn wire__crate__api__pgp__UserHandle_verify_impl(
         },
     )
 }
-fn wire__crate__api__db__connection__Watcher_watch_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "Watcher_watch", port: None, mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync }, move || {
-            let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
-            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Watcher>>>::sse_decode(&mut deserializer);
-let api_table = <String>::sse_decode(&mut deserializer);
-let api_cb = decode_DartFn_Inputs_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSqliteDb_Output_unit_AnyhowException(<flutter_rust_bridge::DartOpaque>::sse_decode(&mut deserializer));deserializer.end();
-                transform_result_sse::<_, ()>((move || {
-                    let mut api_that_guard = None;
-let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false)]);
-        for i in decode_indices_ {
-            match i {
-                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                _ => unreachable!(),
-            }
-        }
-        let api_that_guard = api_that_guard.unwrap();
- let output_ok = Ok::<_, ()>({ crate::api::db::connection::Watcher::watch(&*api_that_guard, api_table, api_cb); })?;   std::result::Result::Ok(output_ok)
-                })()) })
-}
-fn wire__crate__api__pgp__circles__circle_or_add_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_add",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            let api_circle = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            let api_tag = <crate::api::pgp::circles::app::MemberTag>::sse_decode(&mut deserializer);
-            let api_db = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpApp>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let mut api_db_guard = None;
-                        let decode_indices_ =
-                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
-                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                    &api_db, 0, false,
-                                )],
-                            );
-                        for i in decode_indices_ {
-                            match i {
-                                0 => api_db_guard = Some(api_db.lockable_decode_sync_ref()),
-                                _ => unreachable!(),
-                            }
-                        }
-                        let api_db_guard = api_db_guard.unwrap();
-                        let output_ok = crate::api::pgp::circles::CircleOr::add(
-                            &api_that,
-                            &api_circle,
-                            api_tag,
-                            &*api_db_guard,
-                        )?;
-                        std::result::Result::Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_from_cert_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_from_cert",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_user_handle = <UserHandle>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok = Ok::<_, ()>(crate::api::pgp::circles::CircleOr::from_cert(
-                    api_user_handle,
-                ))?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_get_id_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_get_id",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok = Ok::<_, ()>(crate::api::pgp::circles::CircleOr::get_id(&api_that))?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_get_id_userhandle_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_get_id_userhandle",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok = Ok::<_, ()>(
-                    crate::api::pgp::circles::CircleOr::get_id_userhandle(&api_that),
-                )?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_get_member_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_get_member",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            let api_id = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleHandle>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                (move || {
-                    let mut api_id_guard = None;
-                    let decode_indices_ =
-                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                &api_id, 0, false,
-                            ),
-                        ]);
-                    for i in decode_indices_ {
-                        match i {
-                            0 => api_id_guard = Some(api_id.lockable_decode_sync_ref()),
-                            _ => unreachable!(),
-                        }
-                    }
-                    let api_id_guard = api_id_guard.unwrap();
-                    let output_ok =
-                        crate::api::pgp::circles::CircleOr::get_member(&api_that, &*api_id_guard)?;
-                    std::result::Result::Ok(output_ok)
-                })(),
-            )
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_get_members_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_get_members",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::pgp::circles::CircleOr::get_members(&api_that))?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_get_name_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_get_name",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok =
-                    Ok::<_, ()>(crate::api::pgp::circles::CircleOr::get_name(&api_that))?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_get_owner_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_get_owner",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok =
-                    Ok::<_, ()>(crate::api::pgp::circles::CircleOr::get_owner(&api_that))?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_get_type_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_get_type",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok =
-                    Ok::<_, ()>(crate::api::pgp::circles::CircleOr::get_type(&api_that))?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_handle_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_handle",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok = Ok::<_, ()>(crate::api::pgp::circles::CircleOr::handle(&api_that))?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_id_hex_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_id_hex",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok = Ok::<_, ()>(crate::api::pgp::circles::CircleOr::id_hex(&api_that))?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_insert_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_insert",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            let api_db = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SqliteDb>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let mut api_db_guard = None;
-                        let decode_indices_ =
-                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
-                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                    &api_db, 0, false,
-                                )],
-                            );
-                        for i in decode_indices_ {
-                            match i {
-                                0 => api_db_guard = Some(api_db.lockable_decode_sync_ref()),
-                                _ => unreachable!(),
-                            }
-                        }
-                        let api_db_guard = api_db_guard.unwrap();
-                        let output_ok =
-                            crate::api::pgp::circles::CircleOr::insert(&api_that, &*api_db_guard)?;
-                        std::result::Result::Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_is_member_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_is_member",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            let api_user = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleHandle>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let mut api_user_guard = None;
-                    let decode_indices_ =
-                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                &api_user, 0, false,
-                            ),
-                        ]);
-                    for i in decode_indices_ {
-                        match i {
-                            0 => api_user_guard = Some(api_user.lockable_decode_sync_ref()),
-                            _ => unreachable!(),
-                        }
-                    }
-                    let api_user_guard = api_user_guard.unwrap();
-                    let output_ok = Ok::<_, ()>(crate::api::pgp::circles::CircleOr::is_member(
-                        &api_that,
-                        &*api_user_guard,
-                    ))?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_iter_members_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_iter_members",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            let api_sink =
-                <StreamSink<CircleEntry, flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(
-                    &mut deserializer,
-                );
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::pgp::circles::CircleOr::iter_members(&api_that, api_sink);
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_to_db_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_to_db",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            let api_db = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SqliteDb>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let mut api_db_guard = None;
-                        let decode_indices_ =
-                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
-                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                    &api_db, 0, false,
-                                )],
-                            );
-                        for i in decode_indices_ {
-                            match i {
-                                0 => api_db_guard = Some(api_db.lockable_decode_sync_ref()),
-                                _ => unreachable!(),
-                            }
-                        }
-                        let api_db_guard = api_db_guard.unwrap();
-                        let output_ok =
-                            crate::api::pgp::circles::CircleOr::to_db(&api_that, &*api_db_guard)?;
-                        std::result::Result::Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_validate_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_validate",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::pgp::circles::CircleOr::validate(&api_that)?;
-                        std::result::Result::Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__pgp__circles__circle_or_verify_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "circle_or_verify",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::circles::CircleOr>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || {
-                        let output_ok = crate::api::pgp::circles::CircleOr::verify(&api_that)?;
-                        std::result::Result::Ok(output_ok)
-                    })(),
-                )
-            }
-        },
-    )
-}
 fn wire__crate__api__pgp__circles__circle_type_from_str_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -15879,117 +15729,6 @@ fn wire__crate__api__init_logging_impl(
                     std::result::Result::Ok(output_ok)
                 })())
             }
-        },
-    )
-}
-fn wire__crate__api__pgp__cert__maybe_cert_fingerprint_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "maybe_cert_fingerprint",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::cert::MaybeCert>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                (move || {
-                    let output_ok = crate::api::pgp::cert::MaybeCert::fingerprint(&api_that)?;
-                    std::result::Result::Ok(output_ok)
-                })(),
-            )
-        },
-    )
-}
-fn wire__crate__api__pgp__cert__maybe_cert_from_cert_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "maybe_cert_from_cert",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_cert = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpCertWithIds>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let mut api_cert_guard = None;
-                let decode_indices_ =
-                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                            &api_cert, 0, false,
-                        ),
-                    ]);
-                for i in decode_indices_ {
-                    match i {
-                        0 => api_cert_guard = Some(api_cert.lockable_decode_sync_ref()),
-                        _ => unreachable!(),
-                    }
-                }
-                let api_cert_guard = api_cert_guard.unwrap();
-                let output_ok = Ok::<_, ()>(crate::api::pgp::cert::MaybeCert::from_cert(
-                    &*api_cert_guard,
-                ))?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__pgp__cert__maybe_cert_maybe_ids_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "maybe_cert_maybe_ids",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <crate::api::pgp::cert::MaybeCert>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok =
-                    Ok::<_, ()>(crate::api::pgp::cert::MaybeCert::maybe_ids(&api_that))?;
-                std::result::Result::Ok(output_ok)
-            })())
         },
     )
 }
@@ -17579,38 +17318,6 @@ fn wire__crate__api__pgp__fingerprint__visual_key__visual_key_join_gismu_impl(
 
 // Section: related_funcs
 
-fn decode_DartFn_Inputs_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSqliteDb_Output_unit_AnyhowException(
-    dart_opaque: flutter_rust_bridge::DartOpaque,
-) -> impl Fn(SqliteDb) -> flutter_rust_bridge::DartFnFuture<()> {
-    use flutter_rust_bridge::IntoDart;
-
-    async fn body(dart_opaque: flutter_rust_bridge::DartOpaque, arg0: SqliteDb) -> () {
-        let args = vec![arg0.into_into_dart().into_dart()];
-        let message = FLUTTER_RUST_BRIDGE_HANDLER
-            .dart_fn_invoke(dart_opaque, args)
-            .await;
-
-        let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-        let action = deserializer.cursor.read_u8().unwrap();
-        let ans = match action {
-            0 => std::result::Result::Ok(<()>::sse_decode(&mut deserializer)),
-            1 => std::result::Result::Err(
-                <flutter_rust_bridge::for_generated::anyhow::Error>::sse_decode(&mut deserializer),
-            ),
-            _ => unreachable!(),
-        };
-        deserializer.end();
-        let ans = ans.expect("Dart throws exception but Rust side assume it is not failable");
-        ans
-    }
-
-    move |arg0: SqliteDb| {
-        flutter_rust_bridge::for_generated::convert_into_dart_fn_future(body(
-            dart_opaque.clone(),
-            arg0,
-        ))
-    }
-}
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Arc<LazyCert<'static>>>
 );
@@ -17636,6 +17343,9 @@ flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleMembersData>
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
+    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>
+);
+flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleWithMembers>
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
@@ -17653,6 +17363,9 @@ flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<
         Lifetimeable<VisualKeyBuilder<'static>>,
     >
+);
+flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
+    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeDeleted>
@@ -17851,26 +17564,6 @@ impl SseDecode for flutter_rust_bridge::for_generated::anyhow::Error {
     }
 }
 
-impl SseDecode for RustAutoOpaqueMoi<Circle> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <RustOpaqueMoi<
-            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Circle>,
-        >>::sse_decode(deserializer);
-        return flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_decode(inner);
-    }
-}
-
-impl SseDecode for RustAutoOpaqueMoi<CircleApp> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <RustOpaqueMoi<
-            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleApp>,
-        >>::sse_decode(deserializer);
-        return flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_decode(inner);
-    }
-}
-
 impl SseDecode for RustAutoOpaqueMoi<Lifetimeable<Result<CertParser<'static>>>> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -17895,16 +17588,6 @@ impl SseDecode for RustAutoOpaqueMoi<Lifetimeable<VisualKeyBuilder<'static>>> {
     }
 }
 
-impl SseDecode for RustAutoOpaqueMoi<PgpCertWithIds> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <RustOpaqueMoi<
-            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpCertWithIds>,
-        >>::sse_decode(deserializer);
-        return flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_decode(inner);
-    }
-}
-
 impl SseDecode for RustAutoOpaqueMoi<PgpImportBytes> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -17920,16 +17603,6 @@ impl SseDecode for RustAutoOpaqueMoi<PgpImportFile> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <RustOpaqueMoi<
             flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpImportFile>,
-        >>::sse_decode(deserializer);
-        return flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_decode(inner);
-    }
-}
-
-impl SseDecode for RustAutoOpaqueMoi<UserHandle> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <RustOpaqueMoi<
-            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<UserHandle>,
         >>::sse_decode(deserializer);
         return flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_decode(inner);
     }
@@ -18015,6 +17688,16 @@ impl SseDecode for CircleMembersData {
     }
 }
 
+impl SseDecode for CircleOr {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <RustOpaqueMoi<
+            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>,
+        >>::sse_decode(deserializer);
+        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
 impl SseDecode for CircleWithMembers {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -18040,6 +17723,16 @@ impl SseDecode for InternalErr {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <RustOpaqueMoi<
             flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InternalErr>,
+        >>::sse_decode(deserializer);
+        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
+impl SseDecode for MaybeCert {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <RustOpaqueMoi<
+            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>,
         >>::sse_decode(deserializer);
         return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
     }
@@ -18205,14 +17898,6 @@ impl SseDecode for Watcher {
     }
 }
 
-impl SseDecode for flutter_rust_bridge::DartOpaque {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <usize>::sse_decode(deserializer);
-        return unsafe { flutter_rust_bridge::for_generated::sse_decode_dart_opaque(inner) };
-    }
-}
-
 impl SseDecode for std::collections::HashMap<String, crate::api::pgp::wot::path::GraphVertex> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -18303,6 +17988,16 @@ impl SseDecode
 }
 
 impl SseDecode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <usize>::sse_decode(deserializer);
+        return decode_rust_opaque_moi(inner);
+    }
+}
+
+impl SseDecode
     for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleWithMembers>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -18352,6 +18047,16 @@ impl SseDecode
             Lifetimeable<VisualKeyBuilder<'static>>,
         >,
     >
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <usize>::sse_decode(deserializer);
+        return decode_rust_opaque_moi(inner);
+    }
+}
+
+impl SseDecode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -18518,30 +18223,6 @@ impl SseDecode for std::collections::HashSet<crate::api::pgp::wot::path::GraphEd
     }
 }
 
-impl SseDecode for StreamSink<CircleEntry, flutter_rust_bridge::for_generated::SseCodec> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <String>::sse_decode(deserializer);
-        return StreamSink::deserialize(inner);
-    }
-}
-
-impl SseDecode for StreamSink<PgpCertWithIds, flutter_rust_bridge::for_generated::SseCodec> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <String>::sse_decode(deserializer);
-        return StreamSink::deserialize(inner);
-    }
-}
-
-impl SseDecode for StreamSink<String, flutter_rust_bridge::for_generated::SseCodec> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <String>::sse_decode(deserializer);
-        return StreamSink::deserialize(inner);
-    }
-}
-
 impl SseDecode for String {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -18607,30 +18288,6 @@ impl SseDecode for crate::api::db::CertificationSet {
             target: var_target,
             certifications: var_certifications,
         };
-    }
-}
-
-impl SseDecode for crate::api::pgp::circles::CircleOr {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut tag_ = <i32>::sse_decode(deserializer);
-        match tag_ {
-            0 => {
-                let mut var_field0 = <RustAutoOpaqueMoi<Circle>>::sse_decode(deserializer);
-                return crate::api::pgp::circles::CircleOr::Circle(var_field0);
-            }
-            1 => {
-                let mut var_field0 = <RustAutoOpaqueMoi<UserHandle>>::sse_decode(deserializer);
-                return crate::api::pgp::circles::CircleOr::User(var_field0);
-            }
-            2 => {
-                let mut var_field0 = <RustAutoOpaqueMoi<CircleApp>>::sse_decode(deserializer);
-                return crate::api::pgp::circles::CircleOr::App(var_field0);
-            }
-            _ => {
-                unimplemented!("");
-            }
-        }
     }
 }
 
@@ -18705,13 +18362,6 @@ impl SseDecode for i64 {
     }
 }
 
-impl SseDecode for isize {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_i64::<NativeEndian>().unwrap() as _
-    }
-}
-
 impl SseDecode for crate::api::db::KeyHandle {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -18744,6 +18394,18 @@ impl SseDecode for Vec<CircleEntry> {
     }
 }
 
+impl SseDecode for Vec<CircleOr> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<CircleOr>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<CircleWithMembers> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -18751,6 +18413,18 @@ impl SseDecode for Vec<CircleWithMembers> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<CircleWithMembers>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<MaybeCert> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<MaybeCert>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -18852,20 +18526,6 @@ impl SseDecode for Vec<crate::api::db::CertificationSet> {
     }
 }
 
-impl SseDecode for Vec<crate::api::pgp::circles::CircleOr> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::pgp::circles::CircleOr>::sse_decode(
-                deserializer,
-            ));
-        }
-        return ans_;
-    }
-}
-
 impl SseDecode for Vec<crate::api::pgp::wot::path::GraphEdge> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -18875,18 +18535,6 @@ impl SseDecode for Vec<crate::api::pgp::wot::path::GraphEdge> {
             ans_.push(<crate::api::pgp::wot::path::GraphEdge>::sse_decode(
                 deserializer,
             ));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::pgp::cert::MaybeCert> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::pgp::cert::MaybeCert>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -18967,26 +18615,6 @@ impl SseDecode for Vec<(String, crate::api::pgp::wot::path::GraphVertex)> {
             );
         }
         return ans_;
-    }
-}
-
-impl SseDecode for crate::api::pgp::cert::MaybeCert {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut tag_ = <i32>::sse_decode(deserializer);
-        match tag_ {
-            0 => {
-                let mut var_cert = <RustAutoOpaqueMoi<PgpCertWithIds>>::sse_decode(deserializer);
-                return crate::api::pgp::cert::MaybeCert::Full { cert: var_cert };
-            }
-            1 => {
-                let mut var_fpr = <RustAutoOpaqueMoi<UserHandle>>::sse_decode(deserializer);
-                return crate::api::pgp::cert::MaybeCert::Fingerprint { fpr: var_fpr };
-            }
-            _ => {
-                unimplemented!("");
-            }
-        }
     }
 }
 
@@ -19098,6 +18726,17 @@ impl SseDecode for Option<CircleHandle> {
     }
 }
 
+impl SseDecode for Option<CircleOr> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<CircleOr>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<NewsGroup> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -19125,19 +18764,6 @@ impl SseDecode for Option<UserHandle> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<UserHandle>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
-impl SseDecode for Option<crate::api::pgp::circles::CircleOr> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<crate::api::pgp::circles::CircleOr>::sse_decode(
-                deserializer,
-            ));
         } else {
             return None;
         }
@@ -19485,223 +19111,214 @@ fn pde_ffi_dispatcher_primary_impl(
 8 => wire__crate__api__pgp__circles__app__CircleApp_get_members_impl(port, ptr, rust_vec_len, data_len),
 14 => wire__crate__api__pgp__circles__app__CircleApp_insert_impl(port, ptr, rust_vec_len, data_len),
 15 => wire__crate__api__pgp__circles__app__CircleApp_is_member_impl(port, ptr, rust_vec_len, data_len),
-16 => wire__crate__api__pgp__circles__app__CircleApp_iter_members_impl(port, ptr, rust_vec_len, data_len),
-17 => wire__crate__api__pgp__circles__app__CircleApp_merge_impl(port, ptr, rust_vec_len, data_len),
-18 => wire__crate__api__pgp__circles__app__CircleApp_merge_both_impl(port, ptr, rust_vec_len, data_len),
-19 => wire__crate__api__pgp__circles__app__CircleApp_remove_impl(port, ptr, rust_vec_len, data_len),
-20 => wire__crate__api__pgp__circles__app__CircleApp_resign_impl(port, ptr, rust_vec_len, data_len),
-21 => wire__crate__api__pgp__circles__app__CircleApp_to_db_impl(port, ptr, rust_vec_len, data_len),
-22 => wire__crate__api__pgp__circles__app__CircleApp_update_tag_impl(port, ptr, rust_vec_len, data_len),
-23 => wire__crate__api__pgp__circles__app__CircleApp_validate_impl(port, ptr, rust_vec_len, data_len),
-24 => wire__crate__api__pgp__circles__app__CircleApp_verify_impl(port, ptr, rust_vec_len, data_len),
-29 => wire__crate__api__db__store__CircleData_delete_impl(port, ptr, rust_vec_len, data_len),
-30 => wire__crate__api__db__store__CircleData_has_params_impl(port, ptr, rust_vec_len, data_len),
-31 => wire__crate__api__db__store__CircleData_insert_impl(port, ptr, rust_vec_len, data_len),
-32 => wire__crate__api__db__store__CircleData_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
-33 => wire__crate__api__db__store__CircleData_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
-34 => wire__crate__api__db__store__CircleData_is_entity_impl(port, ptr, rust_vec_len, data_len),
-35 => wire__crate__api__db__store__CircleData_update_impl(port, ptr, rust_vec_len, data_len),
-46 => wire__crate__api__db__store__CircleMembersData_delete_impl(port, ptr, rust_vec_len, data_len),
-47 => wire__crate__api__db__store__CircleMembersData_has_params_impl(port, ptr, rust_vec_len, data_len),
-48 => wire__crate__api__db__store__CircleMembersData_insert_impl(port, ptr, rust_vec_len, data_len),
-49 => wire__crate__api__db__store__CircleMembersData_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
-50 => wire__crate__api__db__store__CircleMembersData_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
-51 => wire__crate__api__db__store__CircleMembersData_is_entity_impl(port, ptr, rust_vec_len, data_len),
-52 => wire__crate__api__db__store__CircleMembersData_update_impl(port, ptr, rust_vec_len, data_len),
-53 => wire__crate__api__db__store__CircleWithMembers_delete_impl(port, ptr, rust_vec_len, data_len),
-54 => wire__crate__api__db__store__CircleWithMembers_get_author_impl(port, ptr, rust_vec_len, data_len),
-55 => wire__crate__api__db__store__CircleWithMembers_get_id_impl(port, ptr, rust_vec_len, data_len),
-56 => wire__crate__api__db__store__CircleWithMembers_get_id_tuple_impl(port, ptr, rust_vec_len, data_len),
-57 => wire__crate__api__db__store__CircleWithMembers_get_id_userhandle_impl(port, ptr, rust_vec_len, data_len),
-58 => wire__crate__api__db__store__CircleWithMembers_get_member_id_impl(port, ptr, rust_vec_len, data_len),
-59 => wire__crate__api__db__store__CircleWithMembers_get_parent_id_impl(port, ptr, rust_vec_len, data_len),
-60 => wire__crate__api__db__store__CircleWithMembers_get_parent_tuple_impl(port, ptr, rust_vec_len, data_len),
-61 => wire__crate__api__db__store__CircleWithMembers_get_tag_impl(port, ptr, rust_vec_len, data_len),
-62 => wire__crate__api__db__store__CircleWithMembers_has_params_impl(port, ptr, rust_vec_len, data_len),
-63 => wire__crate__api__db__store__CircleWithMembers_insert_impl(port, ptr, rust_vec_len, data_len),
-64 => wire__crate__api__db__store__CircleWithMembers_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
-65 => wire__crate__api__db__store__CircleWithMembers_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
-66 => wire__crate__api__db__store__CircleWithMembers_is_entity_impl(port, ptr, rust_vec_len, data_len),
-67 => wire__crate__api__db__store__CircleWithMembers_update_impl(port, ptr, rust_vec_len, data_len),
-68 => wire__crate__api__pgp__circles__circle__Circle_get_digest_impl(port, ptr, rust_vec_len, data_len),
-72 => wire__crate__api__pgp__circles__circle__Circle_get_members_impl(port, ptr, rust_vec_len, data_len),
-77 => wire__crate__api__pgp__circles__circle__Circle_insert_impl(port, ptr, rust_vec_len, data_len),
-78 => wire__crate__api__pgp__circles__circle__Circle_is_member_impl(port, ptr, rust_vec_len, data_len),
-79 => wire__crate__api__pgp__circles__circle__Circle_iter_members_impl(port, ptr, rust_vec_len, data_len),
-80 => wire__crate__api__pgp__circles__circle__Circle_to_db_impl(port, ptr, rust_vec_len, data_len),
-81 => wire__crate__api__pgp__circles__circle__Circle_update_digest_impl(port, ptr, rust_vec_len, data_len),
-82 => wire__crate__api__pgp__circles__circle__Circle_validate_impl(port, ptr, rust_vec_len, data_len),
-83 => wire__crate__api__pgp__circles__circle__Circle_verify_impl(port, ptr, rust_vec_len, data_len),
-85 => wire__crate__api__pgp__keys__GenerateCert_generate_impl(port, ptr, rust_vec_len, data_len),
-88 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_apply_or_else_impl(port, ptr, rust_vec_len, data_len),
-92 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_get_identicon_impl(port, ptr, rust_vec_len, data_len),
-98 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_set_data_impl(port, ptr, rust_vec_len, data_len),
-112 => wire__crate__api__db__entities__NewsGroup_delete_impl(port, ptr, rust_vec_len, data_len),
-113 => wire__crate__api__db__entities__NewsGroup_has_params_impl(port, ptr, rust_vec_len, data_len),
-114 => wire__crate__api__db__entities__NewsGroup_insert_impl(port, ptr, rust_vec_len, data_len),
-115 => wire__crate__api__db__entities__NewsGroup_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
-116 => wire__crate__api__db__entities__NewsGroup_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
-117 => wire__crate__api__db__entities__NewsGroup_is_entity_impl(port, ptr, rust_vec_len, data_len),
-118 => wire__crate__api__db__entities__NewsGroup_update_impl(port, ptr, rust_vec_len, data_len),
-119 => wire__crate__api__PgpApp_all_owned_certs_impl(port, ptr, rust_vec_len, data_len),
-120 => wire__crate__api__PgpApp_certifications_of_impl(port, ptr, rust_vec_len, data_len),
-121 => wire__crate__api__PgpApp_certified_userids_impl(port, ptr, rust_vec_len, data_len),
-122 => wire__crate__api__PgpApp_certified_userids_of_impl(port, ptr, rust_vec_len, data_len),
-123 => wire__crate__api__PgpApp_circles_from_db_impl(port, ptr, rust_vec_len, data_len),
-124 => wire__crate__api__PgpApp_create_impl(port, ptr, rust_vec_len, data_len),
-125 => wire__crate__api__PgpApp_create_app_impl(port, ptr, rust_vec_len, data_len),
-126 => wire__crate__api__PgpApp_create_circle_impl(port, ptr, rust_vec_len, data_len),
-127 => wire__crate__api__PgpApp_create_circle_signed_impl(port, ptr, rust_vec_len, data_len),
-128 => wire__crate__api__PgpApp_delete_cert_impl(port, ptr, rust_vec_len, data_len),
-129 => wire__crate__api__PgpApp_delete_private_key_impl(port, ptr, rust_vec_len, data_len),
-130 => wire__crate__api__PgpApp_export_armor_impl(port, ptr, rust_vec_len, data_len),
-131 => wire__crate__api__PgpApp_export_file_impl(port, ptr, rust_vec_len, data_len),
-132 => wire__crate__api__PgpApp_fill_all_missing_cards_impl(port, ptr, rust_vec_len, data_len),
-133 => wire__crate__api__PgpApp_fill_from_keyserver_impl(port, ptr, rust_vec_len, data_len),
-134 => wire__crate__api__PgpApp_fill_missing_cards_impl(port, ptr, rust_vec_len, data_len),
-136 => wire__crate__api__PgpApp_get_all_circle_ids_impl(port, ptr, rust_vec_len, data_len),
-137 => wire__crate__api__PgpApp_get_cert_by_role_impl(port, ptr, rust_vec_len, data_len),
-138 => wire__crate__api__PgpApp_get_circle_by_id_impl(port, ptr, rust_vec_len, data_len),
-139 => wire__crate__api__PgpApp_get_circles_for_parent_impl(port, ptr, rust_vec_len, data_len),
-140 => wire__crate__api__PgpApp_get_circles_join_search_impl(port, ptr, rust_vec_len, data_len),
-142 => wire__crate__api__PgpApp_get_fingerprints_impl(port, ptr, rust_vec_len, data_len),
-143 => wire__crate__api__PgpApp_get_key_from_fingerprint_impl(port, ptr, rust_vec_len, data_len),
-144 => wire__crate__api__PgpApp_get_key_or_impl(port, ptr, rust_vec_len, data_len),
-145 => wire__crate__api__PgpApp_get_qr_impl(port, ptr, rust_vec_len, data_len),
-146 => wire__crate__api__PgpApp_get_stub_from_fingerprint_impl(port, ptr, rust_vec_len, data_len),
-148 => wire__crate__api__PgpApp_import_certs_impl(port, ptr, rust_vec_len, data_len),
-149 => wire__crate__api__PgpApp_is_stub_impl(port, ptr, rust_vec_len, data_len),
-150 => wire__crate__api__PgpApp_iter_certs_impl(port, ptr, rust_vec_len, data_len),
-151 => wire__crate__api__PgpApp_iter_certs_search_impl(port, ptr, rust_vec_len, data_len),
-152 => wire__crate__api__PgpApp_iter_certs_search_keyid_impl(port, ptr, rust_vec_len, data_len),
-153 => wire__crate__api__PgpApp_iter_fingerprints_impl(port, ptr, rust_vec_len, data_len),
-154 => wire__crate__api__PgpApp_lookup_synopses_impl(port, ptr, rust_vec_len, data_len),
-155 => wire__crate__api__PgpApp_lookup_synopses_by_email_impl(port, ptr, rust_vec_len, data_len),
-156 => wire__crate__api__PgpApp_lookup_synopses_by_userid_impl(port, ptr, rust_vec_len, data_len),
-157 => wire__crate__api__PgpApp_lookup_synopsis_by_fpr_impl(port, ptr, rust_vec_len, data_len),
-158 => wire__crate__api__PgpApp_mega_flush_impl(port, ptr, rust_vec_len, data_len),
-160 => wire__crate__api__PgpApp_reindex_impl(port, ptr, rust_vec_len, data_len),
-161 => wire__crate__api__PgpApp_sign_with_trust_level_impl(port, ptr, rust_vec_len, data_len),
-162 => wire__crate__api__PgpApp_synopses_impl(port, ptr, rust_vec_len, data_len),
-163 => wire__crate__api__PgpApp_third_party_certifications_of_impl(port, ptr, rust_vec_len, data_len),
-165 => wire__crate__api__PgpApp_update_cert_impl(port, ptr, rust_vec_len, data_len),
-166 => wire__crate__api__PgpApp_update_role_impl(port, ptr, rust_vec_len, data_len),
-167 => wire__crate__api__PgpApp_upload_to_keyserver_impl(port, ptr, rust_vec_len, data_len),
-168 => wire__crate__api__PgpApp_verify_app_impl(port, ptr, rust_vec_len, data_len),
-169 => wire__crate__api__PgpApp_verify_circle_impl(port, ptr, rust_vec_len, data_len),
-170 => wire__crate__api__PgpApp_verify_qr_all_certs_impl(port, ptr, rust_vec_len, data_len),
-180 => wire__crate__api__pgp__cert__PgpCertStubSigs_from_bytes_sig_impl(port, ptr, rust_vec_len, data_len),
-191 => wire__crate__api__pgp__cert__PgpCertWithIds_from_bytes_sig_impl(port, ptr, rust_vec_len, data_len),
-202 => wire__crate__api__db__store__PgpDataCert_delete_impl(port, ptr, rust_vec_len, data_len),
-203 => wire__crate__api__db__store__PgpDataCert_has_params_impl(port, ptr, rust_vec_len, data_len),
-204 => wire__crate__api__db__store__PgpDataCert_insert_impl(port, ptr, rust_vec_len, data_len),
-205 => wire__crate__api__db__store__PgpDataCert_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
-206 => wire__crate__api__db__store__PgpDataCert_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
-207 => wire__crate__api__db__store__PgpDataCert_is_entity_impl(port, ptr, rust_vec_len, data_len),
-208 => wire__crate__api__db__store__PgpDataCert_update_impl(port, ptr, rust_vec_len, data_len),
-209 => wire__crate__api__pgp__import__PgpImportBytes_accept_impl(port, ptr, rust_vec_len, data_len),
-210 => wire__crate__api__pgp__import__PgpImportBytes_get_packets_impl(port, ptr, rust_vec_len, data_len),
-212 => wire__crate__api__pgp__import__PgpImportFile_get_packets_impl(port, ptr, rust_vec_len, data_len),
-214 => wire__crate__api__pgp__wot__network__SharedNetwork_authenticate_impl(port, ptr, rust_vec_len, data_len),
-215 => wire__crate__api__pgp__wot__network__SharedNetwork_dump_all_impl(port, ptr, rust_vec_len, data_len),
-216 => wire__crate__api__db__connection__SqliteDb_all_certs_impl(port, ptr, rust_vec_len, data_len),
-217 => wire__crate__api__db__connection__SqliteDb_all_owned_certs_impl(port, ptr, rust_vec_len, data_len),
-218 => wire__crate__api__db__connection__SqliteDb_check_online_impl(port, ptr, rust_vec_len, data_len),
-219 => wire__crate__api__db__connection__SqliteDb_clear_role_impl(port, ptr, rust_vec_len, data_len),
-220 => wire__crate__api__db__connection__SqliteDb_delete_by_fingerprint_impl(port, ptr, rust_vec_len, data_len),
-221 => wire__crate__api__db__connection__SqliteDb_delete_circle_impl(port, ptr, rust_vec_len, data_len),
-222 => wire__crate__api__db__connection__SqliteDb_delete_circle_member_impl(port, ptr, rust_vec_len, data_len),
-223 => wire__crate__api__db__connection__SqliteDb_fire_watcher_impl(port, ptr, rust_vec_len, data_len),
-224 => wire__crate__api__db__connection__SqliteDb_fire_watchers_impl(port, ptr, rust_vec_len, data_len),
-225 => wire__crate__api__db__connection__SqliteDb_get_all_circle_ids_impl(port, ptr, rust_vec_len, data_len),
-226 => wire__crate__api__db__connection__SqliteDb_get_all_missing_ids_impl(port, ptr, rust_vec_len, data_len),
-227 => wire__crate__api__db__connection__SqliteDb_get_by_domain_impl(port, ptr, rust_vec_len, data_len),
-228 => wire__crate__api__db__connection__SqliteDb_get_by_email_impl(port, ptr, rust_vec_len, data_len),
-229 => wire__crate__api__db__connection__SqliteDb_get_by_fingerprint_impl(port, ptr, rust_vec_len, data_len),
-230 => wire__crate__api__db__connection__SqliteDb_get_by_id_impl(port, ptr, rust_vec_len, data_len),
-231 => wire__crate__api__db__connection__SqliteDb_get_by_userid_impl(port, ptr, rust_vec_len, data_len),
-232 => wire__crate__api__db__connection__SqliteDb_get_circle_by_id_impl(port, ptr, rust_vec_len, data_len),
-233 => wire__crate__api__db__connection__SqliteDb_get_circle_roots_impl(port, ptr, rust_vec_len, data_len),
-234 => wire__crate__api__db__connection__SqliteDb_get_circle_with_members_impl(port, ptr, rust_vec_len, data_len),
-235 => wire__crate__api__db__connection__SqliteDb_get_circles_by_id_impl(port, ptr, rust_vec_len, data_len),
-236 => wire__crate__api__db__connection__SqliteDb_get_circles_for_parent_impl(port, ptr, rust_vec_len, data_len),
-237 => wire__crate__api__db__connection__SqliteDb_get_circles_join_impl(port, ptr, rust_vec_len, data_len),
-238 => wire__crate__api__db__connection__SqliteDb_get_circles_join_search_impl(port, ptr, rust_vec_len, data_len),
-239 => wire__crate__api__db__connection__SqliteDb_get_circles_missing_idx_impl(port, ptr, rust_vec_len, data_len),
-240 => wire__crate__api__db__connection__SqliteDb_get_circles_without_parent_impl(port, ptr, rust_vec_len, data_len),
-241 => wire__crate__api__db__connection__SqliteDb_get_connection_impl(port, ptr, rust_vec_len, data_len),
-242 => wire__crate__api__db__connection__SqliteDb_get_fingerprint_for_role_impl(port, ptr, rust_vec_len, data_len),
-243 => wire__crate__api__db__connection__SqliteDb_get_migration_version_impl(port, ptr, rust_vec_len, data_len),
-244 => wire__crate__api__db__connection__SqliteDb_get_missing_ids_for_parent_impl(port, ptr, rust_vec_len, data_len),
-246 => wire__crate__api__db__connection__SqliteDb_grep_by_email_impl(port, ptr, rust_vec_len, data_len),
-247 => wire__crate__api__db__connection__SqliteDb_grep_by_email_anchor_end_impl(port, ptr, rust_vec_len, data_len),
-248 => wire__crate__api__db__connection__SqliteDb_grep_by_email_anchor_start_impl(port, ptr, rust_vec_len, data_len),
-249 => wire__crate__api__db__connection__SqliteDb_grep_by_userid_impl(port, ptr, rust_vec_len, data_len),
-250 => wire__crate__api__db__connection__SqliteDb_grep_by_userid_anchor_end_impl(port, ptr, rust_vec_len, data_len),
-251 => wire__crate__api__db__connection__SqliteDb_grep_by_userid_anchor_start_impl(port, ptr, rust_vec_len, data_len),
-252 => wire__crate__api__db__connection__SqliteDb_insert_group_impl(port, ptr, rust_vec_len, data_len),
-253 => wire__crate__api__db__connection__SqliteDb_is_online_impl(port, ptr, rust_vec_len, data_len),
-256 => wire__crate__api__db__connection__SqliteDb_purge_circle_member_impl(port, ptr, rust_vec_len, data_len),
-257 => wire__crate__api__db__connection__SqliteDb_rollback_impl(port, ptr, rust_vec_len, data_len),
-258 => wire__crate__api__db__connection__SqliteDb_search_owned_certs_impl(port, ptr, rust_vec_len, data_len),
-259 => wire__crate__api__db__connection__SqliteDb_set_idx_impl(port, ptr, rust_vec_len, data_len),
-260 => wire__crate__api__db__connection__SqliteDb_set_idx_app_impl(port, ptr, rust_vec_len, data_len),
-261 => wire__crate__api__db__connection__SqliteDb_test_impl(port, ptr, rust_vec_len, data_len),
-262 => wire__crate__api__db__connection__SqliteDb_test_nullable_impl(port, ptr, rust_vec_len, data_len),
-263 => wire__crate__api__db__connection__SqliteDb_test_one_impl(port, ptr, rust_vec_len, data_len),
-264 => wire__crate__api__db__connection__SqliteDb_update_role_impl(port, ptr, rust_vec_len, data_len),
-265 => wire__crate__api__db__connection__SqliteDb_update_tag_impl(port, ptr, rust_vec_len, data_len),
-266 => wire__crate__api__pgp__wot__network__StoreNetwork_authenticate_impl(port, ptr, rust_vec_len, data_len),
-267 => wire__crate__api__pgp__wot__network__StoreNetwork_dump_all_impl(port, ptr, rust_vec_len, data_len),
-374 => wire__crate__api__pgp__UserHandle_get_members_impl(port, ptr, rust_vec_len, data_len),
-379 => wire__crate__api__pgp__UserHandle_identicon_impl(port, ptr, rust_vec_len, data_len),
-380 => wire__crate__api__pgp__UserHandle_insert_impl(port, ptr, rust_vec_len, data_len),
-381 => wire__crate__api__pgp__UserHandle_iter_members_impl(port, ptr, rust_vec_len, data_len),
-386 => wire__crate__api__pgp__UserHandle_set_name_impl(port, ptr, rust_vec_len, data_len),
-387 => wire__crate__api__pgp__UserHandle_to_db_impl(port, ptr, rust_vec_len, data_len),
-388 => wire__crate__api__pgp__UserHandle_validate_impl(port, ptr, rust_vec_len, data_len),
-389 => wire__crate__api__pgp__UserHandle_verify_impl(port, ptr, rust_vec_len, data_len),
-391 => wire__crate__api__pgp__circles__circle_or_add_impl(port, ptr, rust_vec_len, data_len),
-396 => wire__crate__api__pgp__circles__circle_or_get_members_impl(port, ptr, rust_vec_len, data_len),
-402 => wire__crate__api__pgp__circles__circle_or_insert_impl(port, ptr, rust_vec_len, data_len),
-403 => wire__crate__api__pgp__circles__circle_or_is_member_impl(port, ptr, rust_vec_len, data_len),
-404 => wire__crate__api__pgp__circles__circle_or_iter_members_impl(port, ptr, rust_vec_len, data_len),
-405 => wire__crate__api__pgp__circles__circle_or_to_db_impl(port, ptr, rust_vec_len, data_len),
-406 => wire__crate__api__pgp__circles__circle_or_validate_impl(port, ptr, rust_vec_len, data_len),
-407 => wire__crate__api__pgp__circles__circle_or_verify_impl(port, ptr, rust_vec_len, data_len),
-408 => wire__crate__api__pgp__circles__circle_type_from_str_impl(port, ptr, rust_vec_len, data_len),
-411 => wire__crate__api__init_logging_impl(port, ptr, rust_vec_len, data_len),
-415 => wire__crate__api__db__store__only_fingerprint_delete_impl(port, ptr, rust_vec_len, data_len),
-416 => wire__crate__api__db__store__only_fingerprint_has_params_impl(port, ptr, rust_vec_len, data_len),
-417 => wire__crate__api__db__store__only_fingerprint_insert_impl(port, ptr, rust_vec_len, data_len),
-418 => wire__crate__api__db__store__only_fingerprint_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
-419 => wire__crate__api__db__store__only_fingerprint_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
-420 => wire__crate__api__db__store__only_fingerprint_is_entity_impl(port, ptr, rust_vec_len, data_len),
-421 => wire__crate__api__db__store__only_fingerprint_update_impl(port, ptr, rust_vec_len, data_len),
-422 => wire__crate__api__db__store__only_id_delete_impl(port, ptr, rust_vec_len, data_len),
-423 => wire__crate__api__db__store__only_id_has_params_impl(port, ptr, rust_vec_len, data_len),
-424 => wire__crate__api__db__store__only_id_insert_impl(port, ptr, rust_vec_len, data_len),
-425 => wire__crate__api__db__store__only_id_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
-426 => wire__crate__api__db__store__only_id_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
-427 => wire__crate__api__db__store__only_id_is_entity_impl(port, ptr, rust_vec_len, data_len),
-428 => wire__crate__api__db__store__only_id_type_delete_impl(port, ptr, rust_vec_len, data_len),
-429 => wire__crate__api__db__store__only_id_type_has_params_impl(port, ptr, rust_vec_len, data_len),
-430 => wire__crate__api__db__store__only_id_type_insert_impl(port, ptr, rust_vec_len, data_len),
-431 => wire__crate__api__db__store__only_id_type_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
-432 => wire__crate__api__db__store__only_id_type_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
-433 => wire__crate__api__db__store__only_id_type_is_entity_impl(port, ptr, rust_vec_len, data_len),
-434 => wire__crate__api__db__store__only_id_type_update_impl(port, ptr, rust_vec_len, data_len),
-435 => wire__crate__api__db__store__only_id_update_impl(port, ptr, rust_vec_len, data_len),
-436 => wire__crate__api__db__store__only_online_delete_impl(port, ptr, rust_vec_len, data_len),
-437 => wire__crate__api__db__store__only_online_has_params_impl(port, ptr, rust_vec_len, data_len),
-438 => wire__crate__api__db__store__only_online_insert_impl(port, ptr, rust_vec_len, data_len),
-439 => wire__crate__api__db__store__only_online_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
-440 => wire__crate__api__db__store__only_online_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
-441 => wire__crate__api__db__store__only_online_is_entity_impl(port, ptr, rust_vec_len, data_len),
-442 => wire__crate__api__db__store__only_online_update_impl(port, ptr, rust_vec_len, data_len),
-443 => wire__crate__api__sync__reqwest_test_impl(port, ptr, rust_vec_len, data_len),
-444 => wire__crate__api__db__migrations__rollback_impl(port, ptr, rust_vec_len, data_len),
-445 => wire__crate__api__db__migrations__run_migrations_impl(port, ptr, rust_vec_len, data_len),
+16 => wire__crate__api__pgp__circles__app__CircleApp_merge_impl(port, ptr, rust_vec_len, data_len),
+17 => wire__crate__api__pgp__circles__app__CircleApp_merge_both_impl(port, ptr, rust_vec_len, data_len),
+18 => wire__crate__api__pgp__circles__app__CircleApp_remove_impl(port, ptr, rust_vec_len, data_len),
+19 => wire__crate__api__pgp__circles__app__CircleApp_resign_impl(port, ptr, rust_vec_len, data_len),
+20 => wire__crate__api__pgp__circles__app__CircleApp_to_db_impl(port, ptr, rust_vec_len, data_len),
+21 => wire__crate__api__pgp__circles__app__CircleApp_update_tag_impl(port, ptr, rust_vec_len, data_len),
+22 => wire__crate__api__pgp__circles__app__CircleApp_validate_impl(port, ptr, rust_vec_len, data_len),
+23 => wire__crate__api__pgp__circles__app__CircleApp_verify_impl(port, ptr, rust_vec_len, data_len),
+28 => wire__crate__api__db__store__CircleData_delete_impl(port, ptr, rust_vec_len, data_len),
+29 => wire__crate__api__db__store__CircleData_has_params_impl(port, ptr, rust_vec_len, data_len),
+30 => wire__crate__api__db__store__CircleData_insert_impl(port, ptr, rust_vec_len, data_len),
+31 => wire__crate__api__db__store__CircleData_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
+32 => wire__crate__api__db__store__CircleData_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
+33 => wire__crate__api__db__store__CircleData_is_entity_impl(port, ptr, rust_vec_len, data_len),
+34 => wire__crate__api__db__store__CircleData_update_impl(port, ptr, rust_vec_len, data_len),
+45 => wire__crate__api__db__store__CircleMembersData_delete_impl(port, ptr, rust_vec_len, data_len),
+46 => wire__crate__api__db__store__CircleMembersData_has_params_impl(port, ptr, rust_vec_len, data_len),
+47 => wire__crate__api__db__store__CircleMembersData_insert_impl(port, ptr, rust_vec_len, data_len),
+48 => wire__crate__api__db__store__CircleMembersData_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
+49 => wire__crate__api__db__store__CircleMembersData_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
+50 => wire__crate__api__db__store__CircleMembersData_is_entity_impl(port, ptr, rust_vec_len, data_len),
+51 => wire__crate__api__db__store__CircleMembersData_update_impl(port, ptr, rust_vec_len, data_len),
+52 => wire__crate__circles__CircleOr_add_impl(port, ptr, rust_vec_len, data_len),
+53 => wire__crate__circles__CircleOr_from_cert_impl(port, ptr, rust_vec_len, data_len),
+57 => wire__crate__circles__CircleOr_get_members_impl(port, ptr, rust_vec_len, data_len),
+63 => wire__crate__circles__CircleOr_insert_impl(port, ptr, rust_vec_len, data_len),
+64 => wire__crate__circles__CircleOr_is_member_impl(port, ptr, rust_vec_len, data_len),
+65 => wire__crate__circles__CircleOr_to_db_impl(port, ptr, rust_vec_len, data_len),
+66 => wire__crate__circles__CircleOr_validate_impl(port, ptr, rust_vec_len, data_len),
+67 => wire__crate__circles__CircleOr_verify_impl(port, ptr, rust_vec_len, data_len),
+68 => wire__crate__api__db__store__CircleWithMembers_delete_impl(port, ptr, rust_vec_len, data_len),
+69 => wire__crate__api__db__store__CircleWithMembers_get_author_impl(port, ptr, rust_vec_len, data_len),
+70 => wire__crate__api__db__store__CircleWithMembers_get_id_impl(port, ptr, rust_vec_len, data_len),
+71 => wire__crate__api__db__store__CircleWithMembers_get_id_tuple_impl(port, ptr, rust_vec_len, data_len),
+72 => wire__crate__api__db__store__CircleWithMembers_get_id_userhandle_impl(port, ptr, rust_vec_len, data_len),
+73 => wire__crate__api__db__store__CircleWithMembers_get_member_id_impl(port, ptr, rust_vec_len, data_len),
+74 => wire__crate__api__db__store__CircleWithMembers_get_parent_id_impl(port, ptr, rust_vec_len, data_len),
+75 => wire__crate__api__db__store__CircleWithMembers_get_parent_tuple_impl(port, ptr, rust_vec_len, data_len),
+76 => wire__crate__api__db__store__CircleWithMembers_get_tag_impl(port, ptr, rust_vec_len, data_len),
+77 => wire__crate__api__db__store__CircleWithMembers_has_params_impl(port, ptr, rust_vec_len, data_len),
+78 => wire__crate__api__db__store__CircleWithMembers_insert_impl(port, ptr, rust_vec_len, data_len),
+79 => wire__crate__api__db__store__CircleWithMembers_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
+80 => wire__crate__api__db__store__CircleWithMembers_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
+81 => wire__crate__api__db__store__CircleWithMembers_is_entity_impl(port, ptr, rust_vec_len, data_len),
+82 => wire__crate__api__db__store__CircleWithMembers_update_impl(port, ptr, rust_vec_len, data_len),
+83 => wire__crate__api__pgp__circles__circle__Circle_get_digest_impl(port, ptr, rust_vec_len, data_len),
+87 => wire__crate__api__pgp__circles__circle__Circle_get_members_impl(port, ptr, rust_vec_len, data_len),
+92 => wire__crate__api__pgp__circles__circle__Circle_insert_impl(port, ptr, rust_vec_len, data_len),
+93 => wire__crate__api__pgp__circles__circle__Circle_is_member_impl(port, ptr, rust_vec_len, data_len),
+94 => wire__crate__api__pgp__circles__circle__Circle_to_db_impl(port, ptr, rust_vec_len, data_len),
+95 => wire__crate__api__pgp__circles__circle__Circle_update_digest_impl(port, ptr, rust_vec_len, data_len),
+96 => wire__crate__api__pgp__circles__circle__Circle_validate_impl(port, ptr, rust_vec_len, data_len),
+97 => wire__crate__api__pgp__circles__circle__Circle_verify_impl(port, ptr, rust_vec_len, data_len),
+99 => wire__crate__api__pgp__keys__GenerateCert_generate_impl(port, ptr, rust_vec_len, data_len),
+102 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_apply_or_else_impl(port, ptr, rust_vec_len, data_len),
+106 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_get_identicon_impl(port, ptr, rust_vec_len, data_len),
+112 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_set_data_impl(port, ptr, rust_vec_len, data_len),
+128 => wire__crate__api__db__entities__NewsGroup_delete_impl(port, ptr, rust_vec_len, data_len),
+129 => wire__crate__api__db__entities__NewsGroup_has_params_impl(port, ptr, rust_vec_len, data_len),
+130 => wire__crate__api__db__entities__NewsGroup_insert_impl(port, ptr, rust_vec_len, data_len),
+131 => wire__crate__api__db__entities__NewsGroup_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
+132 => wire__crate__api__db__entities__NewsGroup_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
+133 => wire__crate__api__db__entities__NewsGroup_is_entity_impl(port, ptr, rust_vec_len, data_len),
+134 => wire__crate__api__db__entities__NewsGroup_update_impl(port, ptr, rust_vec_len, data_len),
+135 => wire__crate__api__PgpApp_all_owned_certs_impl(port, ptr, rust_vec_len, data_len),
+136 => wire__crate__api__PgpApp_certifications_of_impl(port, ptr, rust_vec_len, data_len),
+137 => wire__crate__api__PgpApp_certified_userids_impl(port, ptr, rust_vec_len, data_len),
+138 => wire__crate__api__PgpApp_certified_userids_of_impl(port, ptr, rust_vec_len, data_len),
+139 => wire__crate__api__PgpApp_circles_from_db_impl(port, ptr, rust_vec_len, data_len),
+140 => wire__crate__api__PgpApp_create_impl(port, ptr, rust_vec_len, data_len),
+141 => wire__crate__api__PgpApp_create_app_impl(port, ptr, rust_vec_len, data_len),
+142 => wire__crate__api__PgpApp_create_circle_impl(port, ptr, rust_vec_len, data_len),
+143 => wire__crate__api__PgpApp_create_circle_signed_impl(port, ptr, rust_vec_len, data_len),
+144 => wire__crate__api__PgpApp_delete_cert_impl(port, ptr, rust_vec_len, data_len),
+145 => wire__crate__api__PgpApp_delete_private_key_impl(port, ptr, rust_vec_len, data_len),
+146 => wire__crate__api__PgpApp_export_armor_impl(port, ptr, rust_vec_len, data_len),
+147 => wire__crate__api__PgpApp_export_file_impl(port, ptr, rust_vec_len, data_len),
+148 => wire__crate__api__PgpApp_fill_all_missing_cards_impl(port, ptr, rust_vec_len, data_len),
+149 => wire__crate__api__PgpApp_fill_from_keyserver_impl(port, ptr, rust_vec_len, data_len),
+150 => wire__crate__api__PgpApp_fill_missing_cards_impl(port, ptr, rust_vec_len, data_len),
+152 => wire__crate__api__PgpApp_get_all_circle_ids_impl(port, ptr, rust_vec_len, data_len),
+153 => wire__crate__api__PgpApp_get_cert_by_role_impl(port, ptr, rust_vec_len, data_len),
+154 => wire__crate__api__PgpApp_get_circle_by_id_impl(port, ptr, rust_vec_len, data_len),
+155 => wire__crate__api__PgpApp_get_circles_for_parent_impl(port, ptr, rust_vec_len, data_len),
+156 => wire__crate__api__PgpApp_get_circles_join_search_impl(port, ptr, rust_vec_len, data_len),
+158 => wire__crate__api__PgpApp_get_fingerprints_impl(port, ptr, rust_vec_len, data_len),
+159 => wire__crate__api__PgpApp_get_key_from_fingerprint_impl(port, ptr, rust_vec_len, data_len),
+160 => wire__crate__api__PgpApp_get_key_or_impl(port, ptr, rust_vec_len, data_len),
+161 => wire__crate__api__PgpApp_get_qr_impl(port, ptr, rust_vec_len, data_len),
+162 => wire__crate__api__PgpApp_get_stub_from_fingerprint_impl(port, ptr, rust_vec_len, data_len),
+164 => wire__crate__api__PgpApp_import_certs_impl(port, ptr, rust_vec_len, data_len),
+165 => wire__crate__api__PgpApp_is_stub_impl(port, ptr, rust_vec_len, data_len),
+166 => wire__crate__api__PgpApp_lookup_synopses_impl(port, ptr, rust_vec_len, data_len),
+167 => wire__crate__api__PgpApp_lookup_synopses_by_email_impl(port, ptr, rust_vec_len, data_len),
+168 => wire__crate__api__PgpApp_lookup_synopses_by_userid_impl(port, ptr, rust_vec_len, data_len),
+169 => wire__crate__api__PgpApp_lookup_synopsis_by_fpr_impl(port, ptr, rust_vec_len, data_len),
+170 => wire__crate__api__PgpApp_mega_flush_impl(port, ptr, rust_vec_len, data_len),
+172 => wire__crate__api__PgpApp_reindex_impl(port, ptr, rust_vec_len, data_len),
+173 => wire__crate__api__PgpApp_sign_with_trust_level_impl(port, ptr, rust_vec_len, data_len),
+174 => wire__crate__api__PgpApp_synopses_impl(port, ptr, rust_vec_len, data_len),
+175 => wire__crate__api__PgpApp_third_party_certifications_of_impl(port, ptr, rust_vec_len, data_len),
+177 => wire__crate__api__PgpApp_update_cert_impl(port, ptr, rust_vec_len, data_len),
+178 => wire__crate__api__PgpApp_update_role_impl(port, ptr, rust_vec_len, data_len),
+179 => wire__crate__api__PgpApp_upload_to_keyserver_impl(port, ptr, rust_vec_len, data_len),
+180 => wire__crate__api__PgpApp_verify_app_impl(port, ptr, rust_vec_len, data_len),
+181 => wire__crate__api__PgpApp_verify_circle_impl(port, ptr, rust_vec_len, data_len),
+182 => wire__crate__api__PgpApp_verify_qr_all_certs_impl(port, ptr, rust_vec_len, data_len),
+192 => wire__crate__api__pgp__cert__PgpCertStubSigs_from_bytes_sig_impl(port, ptr, rust_vec_len, data_len),
+203 => wire__crate__api__pgp__cert__PgpCertWithIds_from_bytes_sig_impl(port, ptr, rust_vec_len, data_len),
+214 => wire__crate__api__db__store__PgpDataCert_delete_impl(port, ptr, rust_vec_len, data_len),
+215 => wire__crate__api__db__store__PgpDataCert_has_params_impl(port, ptr, rust_vec_len, data_len),
+216 => wire__crate__api__db__store__PgpDataCert_insert_impl(port, ptr, rust_vec_len, data_len),
+217 => wire__crate__api__db__store__PgpDataCert_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
+218 => wire__crate__api__db__store__PgpDataCert_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
+219 => wire__crate__api__db__store__PgpDataCert_is_entity_impl(port, ptr, rust_vec_len, data_len),
+220 => wire__crate__api__db__store__PgpDataCert_update_impl(port, ptr, rust_vec_len, data_len),
+221 => wire__crate__api__pgp__import__PgpImportBytes_accept_impl(port, ptr, rust_vec_len, data_len),
+222 => wire__crate__api__pgp__import__PgpImportBytes_get_packets_impl(port, ptr, rust_vec_len, data_len),
+224 => wire__crate__api__pgp__import__PgpImportFile_get_packets_impl(port, ptr, rust_vec_len, data_len),
+226 => wire__crate__api__pgp__wot__network__SharedNetwork_authenticate_impl(port, ptr, rust_vec_len, data_len),
+227 => wire__crate__api__pgp__wot__network__SharedNetwork_dump_all_impl(port, ptr, rust_vec_len, data_len),
+228 => wire__crate__api__db__connection__SqliteDb_all_certs_impl(port, ptr, rust_vec_len, data_len),
+229 => wire__crate__api__db__connection__SqliteDb_all_owned_certs_impl(port, ptr, rust_vec_len, data_len),
+230 => wire__crate__api__db__connection__SqliteDb_check_online_impl(port, ptr, rust_vec_len, data_len),
+231 => wire__crate__api__db__connection__SqliteDb_clear_role_impl(port, ptr, rust_vec_len, data_len),
+232 => wire__crate__api__db__connection__SqliteDb_delete_by_fingerprint_impl(port, ptr, rust_vec_len, data_len),
+233 => wire__crate__api__db__connection__SqliteDb_delete_circle_impl(port, ptr, rust_vec_len, data_len),
+234 => wire__crate__api__db__connection__SqliteDb_delete_circle_member_impl(port, ptr, rust_vec_len, data_len),
+235 => wire__crate__api__db__connection__SqliteDb_get_all_circle_ids_impl(port, ptr, rust_vec_len, data_len),
+236 => wire__crate__api__db__connection__SqliteDb_get_all_missing_ids_impl(port, ptr, rust_vec_len, data_len),
+237 => wire__crate__api__db__connection__SqliteDb_get_by_domain_impl(port, ptr, rust_vec_len, data_len),
+238 => wire__crate__api__db__connection__SqliteDb_get_by_email_impl(port, ptr, rust_vec_len, data_len),
+239 => wire__crate__api__db__connection__SqliteDb_get_by_fingerprint_impl(port, ptr, rust_vec_len, data_len),
+240 => wire__crate__api__db__connection__SqliteDb_get_by_id_impl(port, ptr, rust_vec_len, data_len),
+241 => wire__crate__api__db__connection__SqliteDb_get_by_userid_impl(port, ptr, rust_vec_len, data_len),
+242 => wire__crate__api__db__connection__SqliteDb_get_circle_by_id_impl(port, ptr, rust_vec_len, data_len),
+243 => wire__crate__api__db__connection__SqliteDb_get_circle_roots_impl(port, ptr, rust_vec_len, data_len),
+244 => wire__crate__api__db__connection__SqliteDb_get_circle_with_members_impl(port, ptr, rust_vec_len, data_len),
+245 => wire__crate__api__db__connection__SqliteDb_get_circles_by_id_impl(port, ptr, rust_vec_len, data_len),
+246 => wire__crate__api__db__connection__SqliteDb_get_circles_for_parent_impl(port, ptr, rust_vec_len, data_len),
+247 => wire__crate__api__db__connection__SqliteDb_get_circles_join_impl(port, ptr, rust_vec_len, data_len),
+248 => wire__crate__api__db__connection__SqliteDb_get_circles_join_search_impl(port, ptr, rust_vec_len, data_len),
+249 => wire__crate__api__db__connection__SqliteDb_get_circles_missing_idx_impl(port, ptr, rust_vec_len, data_len),
+250 => wire__crate__api__db__connection__SqliteDb_get_circles_without_parent_impl(port, ptr, rust_vec_len, data_len),
+251 => wire__crate__api__db__connection__SqliteDb_get_connection_impl(port, ptr, rust_vec_len, data_len),
+252 => wire__crate__api__db__connection__SqliteDb_get_fingerprint_for_role_impl(port, ptr, rust_vec_len, data_len),
+253 => wire__crate__api__db__connection__SqliteDb_get_migration_version_impl(port, ptr, rust_vec_len, data_len),
+254 => wire__crate__api__db__connection__SqliteDb_get_missing_ids_for_parent_impl(port, ptr, rust_vec_len, data_len),
+256 => wire__crate__api__db__connection__SqliteDb_grep_by_email_impl(port, ptr, rust_vec_len, data_len),
+257 => wire__crate__api__db__connection__SqliteDb_grep_by_email_anchor_end_impl(port, ptr, rust_vec_len, data_len),
+258 => wire__crate__api__db__connection__SqliteDb_grep_by_email_anchor_start_impl(port, ptr, rust_vec_len, data_len),
+259 => wire__crate__api__db__connection__SqliteDb_grep_by_userid_impl(port, ptr, rust_vec_len, data_len),
+260 => wire__crate__api__db__connection__SqliteDb_grep_by_userid_anchor_end_impl(port, ptr, rust_vec_len, data_len),
+261 => wire__crate__api__db__connection__SqliteDb_grep_by_userid_anchor_start_impl(port, ptr, rust_vec_len, data_len),
+262 => wire__crate__api__db__connection__SqliteDb_insert_group_impl(port, ptr, rust_vec_len, data_len),
+263 => wire__crate__api__db__connection__SqliteDb_is_online_impl(port, ptr, rust_vec_len, data_len),
+266 => wire__crate__api__db__connection__SqliteDb_purge_circle_member_impl(port, ptr, rust_vec_len, data_len),
+267 => wire__crate__api__db__connection__SqliteDb_rollback_impl(port, ptr, rust_vec_len, data_len),
+268 => wire__crate__api__db__connection__SqliteDb_search_owned_certs_impl(port, ptr, rust_vec_len, data_len),
+269 => wire__crate__api__db__connection__SqliteDb_set_idx_impl(port, ptr, rust_vec_len, data_len),
+270 => wire__crate__api__db__connection__SqliteDb_set_idx_app_impl(port, ptr, rust_vec_len, data_len),
+271 => wire__crate__api__db__connection__SqliteDb_test_impl(port, ptr, rust_vec_len, data_len),
+272 => wire__crate__api__db__connection__SqliteDb_test_nullable_impl(port, ptr, rust_vec_len, data_len),
+273 => wire__crate__api__db__connection__SqliteDb_test_one_impl(port, ptr, rust_vec_len, data_len),
+274 => wire__crate__api__db__connection__SqliteDb_update_role_impl(port, ptr, rust_vec_len, data_len),
+275 => wire__crate__api__db__connection__SqliteDb_update_tag_impl(port, ptr, rust_vec_len, data_len),
+276 => wire__crate__api__pgp__wot__network__StoreNetwork_authenticate_impl(port, ptr, rust_vec_len, data_len),
+277 => wire__crate__api__pgp__wot__network__StoreNetwork_dump_all_impl(port, ptr, rust_vec_len, data_len),
+379 => wire__crate__api__pgp__UserHandle_get_members_impl(port, ptr, rust_vec_len, data_len),
+384 => wire__crate__api__pgp__UserHandle_identicon_impl(port, ptr, rust_vec_len, data_len),
+385 => wire__crate__api__pgp__UserHandle_insert_impl(port, ptr, rust_vec_len, data_len),
+390 => wire__crate__api__pgp__UserHandle_set_name_impl(port, ptr, rust_vec_len, data_len),
+391 => wire__crate__api__pgp__UserHandle_to_db_impl(port, ptr, rust_vec_len, data_len),
+392 => wire__crate__api__pgp__UserHandle_validate_impl(port, ptr, rust_vec_len, data_len),
+393 => wire__crate__api__pgp__UserHandle_verify_impl(port, ptr, rust_vec_len, data_len),
+394 => wire__crate__api__pgp__circles__circle_type_from_str_impl(port, ptr, rust_vec_len, data_len),
+397 => wire__crate__api__init_logging_impl(port, ptr, rust_vec_len, data_len),
+398 => wire__crate__api__db__store__only_fingerprint_delete_impl(port, ptr, rust_vec_len, data_len),
+399 => wire__crate__api__db__store__only_fingerprint_has_params_impl(port, ptr, rust_vec_len, data_len),
+400 => wire__crate__api__db__store__only_fingerprint_insert_impl(port, ptr, rust_vec_len, data_len),
+401 => wire__crate__api__db__store__only_fingerprint_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
+402 => wire__crate__api__db__store__only_fingerprint_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
+403 => wire__crate__api__db__store__only_fingerprint_is_entity_impl(port, ptr, rust_vec_len, data_len),
+404 => wire__crate__api__db__store__only_fingerprint_update_impl(port, ptr, rust_vec_len, data_len),
+405 => wire__crate__api__db__store__only_id_delete_impl(port, ptr, rust_vec_len, data_len),
+406 => wire__crate__api__db__store__only_id_has_params_impl(port, ptr, rust_vec_len, data_len),
+407 => wire__crate__api__db__store__only_id_insert_impl(port, ptr, rust_vec_len, data_len),
+408 => wire__crate__api__db__store__only_id_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
+409 => wire__crate__api__db__store__only_id_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
+410 => wire__crate__api__db__store__only_id_is_entity_impl(port, ptr, rust_vec_len, data_len),
+411 => wire__crate__api__db__store__only_id_type_delete_impl(port, ptr, rust_vec_len, data_len),
+412 => wire__crate__api__db__store__only_id_type_has_params_impl(port, ptr, rust_vec_len, data_len),
+413 => wire__crate__api__db__store__only_id_type_insert_impl(port, ptr, rust_vec_len, data_len),
+414 => wire__crate__api__db__store__only_id_type_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
+415 => wire__crate__api__db__store__only_id_type_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
+416 => wire__crate__api__db__store__only_id_type_is_entity_impl(port, ptr, rust_vec_len, data_len),
+417 => wire__crate__api__db__store__only_id_type_update_impl(port, ptr, rust_vec_len, data_len),
+418 => wire__crate__api__db__store__only_id_update_impl(port, ptr, rust_vec_len, data_len),
+419 => wire__crate__api__db__store__only_online_delete_impl(port, ptr, rust_vec_len, data_len),
+420 => wire__crate__api__db__store__only_online_has_params_impl(port, ptr, rust_vec_len, data_len),
+421 => wire__crate__api__db__store__only_online_insert_impl(port, ptr, rust_vec_len, data_len),
+422 => wire__crate__api__db__store__only_online_insert_on_conflict_impl(port, ptr, rust_vec_len, data_len),
+423 => wire__crate__api__db__store__only_online_insert_on_conflict_cols_impl(port, ptr, rust_vec_len, data_len),
+424 => wire__crate__api__db__store__only_online_is_entity_impl(port, ptr, rust_vec_len, data_len),
+425 => wire__crate__api__db__store__only_online_update_impl(port, ptr, rust_vec_len, data_len),
+426 => wire__crate__api__sync__reqwest_test_impl(port, ptr, rust_vec_len, data_len),
+427 => wire__crate__api__db__migrations__rollback_impl(port, ptr, rust_vec_len, data_len),
+428 => wire__crate__api__db__migrations__run_migrations_impl(port, ptr, rust_vec_len, data_len),
                         _ => unreachable!(),
                     }
 }
@@ -19722,123 +19339,120 @@ fn pde_ffi_dispatcher_sync_impl(
 11 => wire__crate__api__pgp__circles__app__CircleApp_get_type_impl(ptr, rust_vec_len, data_len),
 12 => wire__crate__api__pgp__circles__app__CircleApp_handle_impl(ptr, rust_vec_len, data_len),
 13 => wire__crate__api__pgp__circles__app__CircleApp_id_hex_impl(ptr, rust_vec_len, data_len),
-25 => wire__crate__api__pgp__circles__circle__CircleAuthor_auto_accessor_get_author_impl(ptr, rust_vec_len, data_len),
-26 => wire__crate__api__pgp__circles__circle__CircleAuthor_auto_accessor_get_sig_impl(ptr, rust_vec_len, data_len),
-27 => wire__crate__api__pgp__circles__circle__CircleAuthor_auto_accessor_set_author_impl(ptr, rust_vec_len, data_len),
-28 => wire__crate__api__pgp__circles__circle__CircleAuthor_auto_accessor_set_sig_impl(ptr, rust_vec_len, data_len),
-36 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_get_content_impl(ptr, rust_vec_len, data_len),
-37 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_get_id_impl(ptr, rust_vec_len, data_len),
-38 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_get_tag_impl(ptr, rust_vec_len, data_len),
-39 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_set_content_impl(ptr, rust_vec_len, data_len),
-40 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_set_id_impl(ptr, rust_vec_len, data_len),
-41 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_set_tag_impl(ptr, rust_vec_len, data_len),
-42 => wire__crate__api__pgp__circles__CircleHandle_auto_accessor_get_circle_type_impl(ptr, rust_vec_len, data_len),
-43 => wire__crate__api__pgp__circles__CircleHandle_auto_accessor_get_id_impl(ptr, rust_vec_len, data_len),
-44 => wire__crate__api__pgp__circles__CircleHandle_auto_accessor_set_circle_type_impl(ptr, rust_vec_len, data_len),
-45 => wire__crate__api__pgp__circles__CircleHandle_auto_accessor_set_id_impl(ptr, rust_vec_len, data_len),
-69 => wire__crate__api__pgp__circles__circle__Circle_get_id_impl(ptr, rust_vec_len, data_len),
-70 => wire__crate__api__pgp__circles__circle__Circle_get_id_userhandle_impl(ptr, rust_vec_len, data_len),
-71 => wire__crate__api__pgp__circles__circle__Circle_get_member_impl(ptr, rust_vec_len, data_len),
-73 => wire__crate__api__pgp__circles__circle__Circle_get_name_impl(ptr, rust_vec_len, data_len),
-74 => wire__crate__api__pgp__circles__circle__Circle_get_owner_impl(ptr, rust_vec_len, data_len),
-75 => wire__crate__api__pgp__circles__circle__Circle_get_type_impl(ptr, rust_vec_len, data_len),
-76 => wire__crate__api__pgp__circles__circle__Circle_handle_impl(ptr, rust_vec_len, data_len),
-84 => wire__crate__api__pgp__keys__GenerateCert_comment_impl(ptr, rust_vec_len, data_len),
-86 => wire__crate__api__pgp__keys__GenerateCert_name_impl(ptr, rust_vec_len, data_len),
-87 => wire__crate__api__pgp__keys__GenerateCert_online_impl(ptr, rust_vec_len, data_len),
-89 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_emoji_impl(ptr, rust_vec_len, data_len),
-90 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_fingerprint_impl(ptr, rust_vec_len, data_len),
-91 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_from_handle_impl(ptr, rust_vec_len, data_len),
-93 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_identicon_impl(ptr, rust_vec_len, data_len),
-94 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_identicon_auto_end_impl(ptr, rust_vec_len, data_len),
-95 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_identicon_auto_size_impl(ptr, rust_vec_len, data_len),
-96 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_lujvo_impl(ptr, rust_vec_len, data_len),
-97 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_phone_impl(ptr, rust_vec_len, data_len),
-99 => wire__crate__api__pgp__circles__app__MaybeDeleted_member_impl(ptr, rust_vec_len, data_len),
-100 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_description_impl(ptr, rust_vec_len, data_len),
-101 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_group_name_impl(ptr, rust_vec_len, data_len),
-102 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_parent_impl(ptr, rust_vec_len, data_len),
-103 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_parent_hash_impl(ptr, rust_vec_len, data_len),
-104 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_sent_impl(ptr, rust_vec_len, data_len),
-105 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_uuid_impl(ptr, rust_vec_len, data_len),
-106 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_description_impl(ptr, rust_vec_len, data_len),
-107 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_group_name_impl(ptr, rust_vec_len, data_len),
-108 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_parent_impl(ptr, rust_vec_len, data_len),
-109 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_parent_hash_impl(ptr, rust_vec_len, data_len),
-110 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_sent_impl(ptr, rust_vec_len, data_len),
-111 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_uuid_impl(ptr, rust_vec_len, data_len),
-135 => wire__crate__api__PgpApp_generate_key_impl(ptr, rust_vec_len, data_len),
-141 => wire__crate__api__PgpApp_get_db_impl(ptr, rust_vec_len, data_len),
-147 => wire__crate__api__PgpApp_get_watcher_impl(ptr, rust_vec_len, data_len),
-159 => wire__crate__api__PgpApp_network_from_fingerprints_impl(ptr, rust_vec_len, data_len),
-164 => wire__crate__api__PgpApp_unrooted_network_impl(ptr, rust_vec_len, data_len),
-171 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_get_cert_impl(ptr, rust_vec_len, data_len),
-172 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_get_certifications_impl(ptr, rust_vec_len, data_len),
-173 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_get_ids_impl(ptr, rust_vec_len, data_len),
-174 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_get_sigs_impl(ptr, rust_vec_len, data_len),
-175 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_set_cert_impl(ptr, rust_vec_len, data_len),
-176 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_set_certifications_impl(ptr, rust_vec_len, data_len),
-177 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_set_ids_impl(ptr, rust_vec_len, data_len),
-178 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_set_sigs_impl(ptr, rust_vec_len, data_len),
-179 => wire__crate__api__pgp__cert__PgpCertStubSigs_from_bytes_impl(ptr, rust_vec_len, data_len),
-181 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_get_cert_impl(ptr, rust_vec_len, data_len),
-182 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_get_certifications_impl(ptr, rust_vec_len, data_len),
-183 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_get_ids_impl(ptr, rust_vec_len, data_len),
-184 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_get_sigs_impl(ptr, rust_vec_len, data_len),
-185 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_set_cert_impl(ptr, rust_vec_len, data_len),
-186 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_set_certifications_impl(ptr, rust_vec_len, data_len),
-187 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_set_ids_impl(ptr, rust_vec_len, data_len),
-188 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_set_sigs_impl(ptr, rust_vec_len, data_len),
-189 => wire__crate__api__pgp__cert__PgpCertWithIds_copy_impl(ptr, rust_vec_len, data_len),
-190 => wire__crate__api__pgp__cert__PgpCertWithIds_from_bytes_impl(ptr, rust_vec_len, data_len),
-192 => wire__crate__api__pgp__cert__PgpCertWithIds_has_private_impl(ptr, rust_vec_len, data_len),
-193 => wire__crate__api__pgp__cert__PgpCertWithIds_id_hex_impl(ptr, rust_vec_len, data_len),
-194 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_get_fingerprint_impl(ptr, rust_vec_len, data_len),
-195 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_get_has_private_impl(ptr, rust_vec_len, data_len),
-196 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_get_keyid_impl(ptr, rust_vec_len, data_len),
-197 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_get_online_impl(ptr, rust_vec_len, data_len),
-198 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_set_fingerprint_impl(ptr, rust_vec_len, data_len),
-199 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_set_has_private_impl(ptr, rust_vec_len, data_len),
-200 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_set_keyid_impl(ptr, rust_vec_len, data_len),
-201 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_set_online_impl(ptr, rust_vec_len, data_len),
-211 => wire__crate__api__pgp__import__PgpImportBytes_new_impl(ptr, rust_vec_len, data_len),
-213 => wire__crate__api__pgp__import__PgpImportFile_new_impl(ptr, rust_vec_len, data_len),
-245 => wire__crate__api__db__connection__SqliteDb_get_watcher_impl(ptr, rust_vec_len, data_len),
-254 => wire__crate__api__db__connection__SqliteDb_new_impl(ptr, rust_vec_len, data_len),
-255 => wire__crate__api__db__connection__SqliteDb_new_in_memory_impl(ptr, rust_vec_len, data_len),
-365 => wire__crate__api__pgp__UserHandle_comment_impl(ptr, rust_vec_len, data_len),
-366 => wire__crate__api__pgp__UserHandle_composite_impl(ptr, rust_vec_len, data_len),
-367 => wire__crate__api__pgp__UserHandle_composite_lujvo_impl(ptr, rust_vec_len, data_len),
-368 => wire__crate__api__pgp__UserHandle_composite_lujvo_or_else_impl(ptr, rust_vec_len, data_len),
-369 => wire__crate__api__pgp__UserHandle_fingerprint_impl(ptr, rust_vec_len, data_len),
-370 => wire__crate__api__pgp__UserHandle_from_hex_impl(ptr, rust_vec_len, data_len),
-371 => wire__crate__api__pgp__UserHandle_get_id_impl(ptr, rust_vec_len, data_len),
-372 => wire__crate__api__pgp__UserHandle_get_id_userhandle_impl(ptr, rust_vec_len, data_len),
-373 => wire__crate__api__pgp__UserHandle_get_member_impl(ptr, rust_vec_len, data_len),
-375 => wire__crate__api__pgp__UserHandle_get_name_impl(ptr, rust_vec_len, data_len),
-376 => wire__crate__api__pgp__UserHandle_get_owner_impl(ptr, rust_vec_len, data_len),
-377 => wire__crate__api__pgp__UserHandle_get_type_impl(ptr, rust_vec_len, data_len),
-378 => wire__crate__api__pgp__UserHandle_handle_impl(ptr, rust_vec_len, data_len),
-382 => wire__crate__api__pgp__UserHandle_len_impl(ptr, rust_vec_len, data_len),
-383 => wire__crate__api__pgp__UserHandle_separate_impl(ptr, rust_vec_len, data_len),
-384 => wire__crate__api__pgp__UserHandle_separate_lujvo_impl(ptr, rust_vec_len, data_len),
-385 => wire__crate__api__pgp__UserHandle_separate_lujvo_or_else_impl(ptr, rust_vec_len, data_len),
-390 => wire__crate__api__db__connection__Watcher_watch_impl(ptr, rust_vec_len, data_len),
-392 => wire__crate__api__pgp__circles__circle_or_from_cert_impl(ptr, rust_vec_len, data_len),
-393 => wire__crate__api__pgp__circles__circle_or_get_id_impl(ptr, rust_vec_len, data_len),
-394 => wire__crate__api__pgp__circles__circle_or_get_id_userhandle_impl(ptr, rust_vec_len, data_len),
-395 => wire__crate__api__pgp__circles__circle_or_get_member_impl(ptr, rust_vec_len, data_len),
-397 => wire__crate__api__pgp__circles__circle_or_get_name_impl(ptr, rust_vec_len, data_len),
-398 => wire__crate__api__pgp__circles__circle_or_get_owner_impl(ptr, rust_vec_len, data_len),
-399 => wire__crate__api__pgp__circles__circle_or_get_type_impl(ptr, rust_vec_len, data_len),
-400 => wire__crate__api__pgp__circles__circle_or_handle_impl(ptr, rust_vec_len, data_len),
-401 => wire__crate__api__pgp__circles__circle_or_id_hex_impl(ptr, rust_vec_len, data_len),
-409 => wire__crate__api__config_new_impl(ptr, rust_vec_len, data_len),
-412 => wire__crate__api__pgp__cert__maybe_cert_fingerprint_impl(ptr, rust_vec_len, data_len),
-413 => wire__crate__api__pgp__cert__maybe_cert_from_cert_impl(ptr, rust_vec_len, data_len),
-414 => wire__crate__api__pgp__cert__maybe_cert_maybe_ids_impl(ptr, rust_vec_len, data_len),
-446 => wire__crate__api__pgp__fingerprint__visual_key__visual_key_join_emoji_impl(ptr, rust_vec_len, data_len),
-447 => wire__crate__api__pgp__fingerprint__visual_key__visual_key_join_gismu_impl(ptr, rust_vec_len, data_len),
+24 => wire__crate__api__pgp__circles__circle__CircleAuthor_auto_accessor_get_author_impl(ptr, rust_vec_len, data_len),
+25 => wire__crate__api__pgp__circles__circle__CircleAuthor_auto_accessor_get_sig_impl(ptr, rust_vec_len, data_len),
+26 => wire__crate__api__pgp__circles__circle__CircleAuthor_auto_accessor_set_author_impl(ptr, rust_vec_len, data_len),
+27 => wire__crate__api__pgp__circles__circle__CircleAuthor_auto_accessor_set_sig_impl(ptr, rust_vec_len, data_len),
+35 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_get_content_impl(ptr, rust_vec_len, data_len),
+36 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_get_id_impl(ptr, rust_vec_len, data_len),
+37 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_get_tag_impl(ptr, rust_vec_len, data_len),
+38 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_set_content_impl(ptr, rust_vec_len, data_len),
+39 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_set_id_impl(ptr, rust_vec_len, data_len),
+40 => wire__crate__api__pgp__circles__CircleEntry_auto_accessor_set_tag_impl(ptr, rust_vec_len, data_len),
+41 => wire__crate__api__pgp__circles__CircleHandle_auto_accessor_get_circle_type_impl(ptr, rust_vec_len, data_len),
+42 => wire__crate__api__pgp__circles__CircleHandle_auto_accessor_get_id_impl(ptr, rust_vec_len, data_len),
+43 => wire__crate__api__pgp__circles__CircleHandle_auto_accessor_set_circle_type_impl(ptr, rust_vec_len, data_len),
+44 => wire__crate__api__pgp__circles__CircleHandle_auto_accessor_set_id_impl(ptr, rust_vec_len, data_len),
+54 => wire__crate__circles__CircleOr_get_id_impl(ptr, rust_vec_len, data_len),
+55 => wire__crate__circles__CircleOr_get_id_userhandle_impl(ptr, rust_vec_len, data_len),
+56 => wire__crate__circles__CircleOr_get_member_impl(ptr, rust_vec_len, data_len),
+58 => wire__crate__circles__CircleOr_get_name_impl(ptr, rust_vec_len, data_len),
+59 => wire__crate__circles__CircleOr_get_owner_impl(ptr, rust_vec_len, data_len),
+60 => wire__crate__circles__CircleOr_get_type_impl(ptr, rust_vec_len, data_len),
+61 => wire__crate__circles__CircleOr_handle_impl(ptr, rust_vec_len, data_len),
+62 => wire__crate__circles__CircleOr_id_hex_impl(ptr, rust_vec_len, data_len),
+84 => wire__crate__api__pgp__circles__circle__Circle_get_id_impl(ptr, rust_vec_len, data_len),
+85 => wire__crate__api__pgp__circles__circle__Circle_get_id_userhandle_impl(ptr, rust_vec_len, data_len),
+86 => wire__crate__api__pgp__circles__circle__Circle_get_member_impl(ptr, rust_vec_len, data_len),
+88 => wire__crate__api__pgp__circles__circle__Circle_get_name_impl(ptr, rust_vec_len, data_len),
+89 => wire__crate__api__pgp__circles__circle__Circle_get_owner_impl(ptr, rust_vec_len, data_len),
+90 => wire__crate__api__pgp__circles__circle__Circle_get_type_impl(ptr, rust_vec_len, data_len),
+91 => wire__crate__api__pgp__circles__circle__Circle_handle_impl(ptr, rust_vec_len, data_len),
+98 => wire__crate__api__pgp__keys__GenerateCert_comment_impl(ptr, rust_vec_len, data_len),
+100 => wire__crate__api__pgp__keys__GenerateCert_name_impl(ptr, rust_vec_len, data_len),
+101 => wire__crate__api__pgp__keys__GenerateCert_online_impl(ptr, rust_vec_len, data_len),
+103 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_emoji_impl(ptr, rust_vec_len, data_len),
+104 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_fingerprint_impl(ptr, rust_vec_len, data_len),
+105 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_from_handle_impl(ptr, rust_vec_len, data_len),
+107 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_identicon_impl(ptr, rust_vec_len, data_len),
+108 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_identicon_auto_end_impl(ptr, rust_vec_len, data_len),
+109 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_identicon_auto_size_impl(ptr, rust_vec_len, data_len),
+110 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_lujvo_impl(ptr, rust_vec_len, data_len),
+111 => wire__crate__api__pgp__fingerprint__visual_key__Lifetimeable_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerVisualKeyBuilderstatic_phone_impl(ptr, rust_vec_len, data_len),
+113 => wire__crate__api__pgp__cert__MaybeCert_fingerprint_impl(ptr, rust_vec_len, data_len),
+114 => wire__crate__api__pgp__cert__MaybeCert_maybe_ids_impl(ptr, rust_vec_len, data_len),
+115 => wire__crate__api__pgp__circles__app__MaybeDeleted_member_impl(ptr, rust_vec_len, data_len),
+116 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_description_impl(ptr, rust_vec_len, data_len),
+117 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_group_name_impl(ptr, rust_vec_len, data_len),
+118 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_parent_impl(ptr, rust_vec_len, data_len),
+119 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_parent_hash_impl(ptr, rust_vec_len, data_len),
+120 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_sent_impl(ptr, rust_vec_len, data_len),
+121 => wire__crate__api__db__entities__NewsGroup_auto_accessor_get_uuid_impl(ptr, rust_vec_len, data_len),
+122 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_description_impl(ptr, rust_vec_len, data_len),
+123 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_group_name_impl(ptr, rust_vec_len, data_len),
+124 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_parent_impl(ptr, rust_vec_len, data_len),
+125 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_parent_hash_impl(ptr, rust_vec_len, data_len),
+126 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_sent_impl(ptr, rust_vec_len, data_len),
+127 => wire__crate__api__db__entities__NewsGroup_auto_accessor_set_uuid_impl(ptr, rust_vec_len, data_len),
+151 => wire__crate__api__PgpApp_generate_key_impl(ptr, rust_vec_len, data_len),
+157 => wire__crate__api__PgpApp_get_db_impl(ptr, rust_vec_len, data_len),
+163 => wire__crate__api__PgpApp_get_watcher_impl(ptr, rust_vec_len, data_len),
+171 => wire__crate__api__PgpApp_network_from_fingerprints_impl(ptr, rust_vec_len, data_len),
+176 => wire__crate__api__PgpApp_unrooted_network_impl(ptr, rust_vec_len, data_len),
+183 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_get_cert_impl(ptr, rust_vec_len, data_len),
+184 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_get_certifications_impl(ptr, rust_vec_len, data_len),
+185 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_get_ids_impl(ptr, rust_vec_len, data_len),
+186 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_get_sigs_impl(ptr, rust_vec_len, data_len),
+187 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_set_cert_impl(ptr, rust_vec_len, data_len),
+188 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_set_certifications_impl(ptr, rust_vec_len, data_len),
+189 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_set_ids_impl(ptr, rust_vec_len, data_len),
+190 => wire__crate__api__pgp__cert__PgpCertStubSigs_auto_accessor_set_sigs_impl(ptr, rust_vec_len, data_len),
+191 => wire__crate__api__pgp__cert__PgpCertStubSigs_from_bytes_impl(ptr, rust_vec_len, data_len),
+193 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_get_cert_impl(ptr, rust_vec_len, data_len),
+194 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_get_certifications_impl(ptr, rust_vec_len, data_len),
+195 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_get_ids_impl(ptr, rust_vec_len, data_len),
+196 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_get_sigs_impl(ptr, rust_vec_len, data_len),
+197 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_set_cert_impl(ptr, rust_vec_len, data_len),
+198 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_set_certifications_impl(ptr, rust_vec_len, data_len),
+199 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_set_ids_impl(ptr, rust_vec_len, data_len),
+200 => wire__crate__api__pgp__cert__PgpCertWithIds_auto_accessor_set_sigs_impl(ptr, rust_vec_len, data_len),
+201 => wire__crate__api__pgp__cert__PgpCertWithIds_copy_impl(ptr, rust_vec_len, data_len),
+202 => wire__crate__api__pgp__cert__PgpCertWithIds_from_bytes_impl(ptr, rust_vec_len, data_len),
+204 => wire__crate__api__pgp__cert__PgpCertWithIds_has_private_impl(ptr, rust_vec_len, data_len),
+205 => wire__crate__api__pgp__cert__PgpCertWithIds_id_hex_impl(ptr, rust_vec_len, data_len),
+206 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_get_fingerprint_impl(ptr, rust_vec_len, data_len),
+207 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_get_has_private_impl(ptr, rust_vec_len, data_len),
+208 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_get_keyid_impl(ptr, rust_vec_len, data_len),
+209 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_get_online_impl(ptr, rust_vec_len, data_len),
+210 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_set_fingerprint_impl(ptr, rust_vec_len, data_len),
+211 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_set_has_private_impl(ptr, rust_vec_len, data_len),
+212 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_set_keyid_impl(ptr, rust_vec_len, data_len),
+213 => wire__crate__api__pgp__cert__PgpCert_auto_accessor_set_online_impl(ptr, rust_vec_len, data_len),
+223 => wire__crate__api__pgp__import__PgpImportBytes_new_impl(ptr, rust_vec_len, data_len),
+225 => wire__crate__api__pgp__import__PgpImportFile_new_impl(ptr, rust_vec_len, data_len),
+255 => wire__crate__api__db__connection__SqliteDb_get_watcher_impl(ptr, rust_vec_len, data_len),
+264 => wire__crate__api__db__connection__SqliteDb_new_impl(ptr, rust_vec_len, data_len),
+265 => wire__crate__api__db__connection__SqliteDb_new_in_memory_impl(ptr, rust_vec_len, data_len),
+370 => wire__crate__api__pgp__UserHandle_comment_impl(ptr, rust_vec_len, data_len),
+371 => wire__crate__api__pgp__UserHandle_composite_impl(ptr, rust_vec_len, data_len),
+372 => wire__crate__api__pgp__UserHandle_composite_lujvo_impl(ptr, rust_vec_len, data_len),
+373 => wire__crate__api__pgp__UserHandle_composite_lujvo_or_else_impl(ptr, rust_vec_len, data_len),
+374 => wire__crate__api__pgp__UserHandle_fingerprint_impl(ptr, rust_vec_len, data_len),
+375 => wire__crate__api__pgp__UserHandle_from_hex_impl(ptr, rust_vec_len, data_len),
+376 => wire__crate__api__pgp__UserHandle_get_id_impl(ptr, rust_vec_len, data_len),
+377 => wire__crate__api__pgp__UserHandle_get_id_userhandle_impl(ptr, rust_vec_len, data_len),
+378 => wire__crate__api__pgp__UserHandle_get_member_impl(ptr, rust_vec_len, data_len),
+380 => wire__crate__api__pgp__UserHandle_get_name_impl(ptr, rust_vec_len, data_len),
+381 => wire__crate__api__pgp__UserHandle_get_owner_impl(ptr, rust_vec_len, data_len),
+382 => wire__crate__api__pgp__UserHandle_get_type_impl(ptr, rust_vec_len, data_len),
+383 => wire__crate__api__pgp__UserHandle_handle_impl(ptr, rust_vec_len, data_len),
+386 => wire__crate__api__pgp__UserHandle_len_impl(ptr, rust_vec_len, data_len),
+387 => wire__crate__api__pgp__UserHandle_separate_impl(ptr, rust_vec_len, data_len),
+388 => wire__crate__api__pgp__UserHandle_separate_lujvo_impl(ptr, rust_vec_len, data_len),
+389 => wire__crate__api__pgp__UserHandle_separate_lujvo_or_else_impl(ptr, rust_vec_len, data_len),
+395 => wire__crate__api__config_new_impl(ptr, rust_vec_len, data_len),
+429 => wire__crate__api__pgp__fingerprint__visual_key__visual_key_join_emoji_impl(ptr, rust_vec_len, data_len),
+430 => wire__crate__api__pgp__fingerprint__visual_key__visual_key_join_gismu_impl(ptr, rust_vec_len, data_len),
                         _ => unreachable!(),
                     }
 }
@@ -19971,6 +19585,21 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<CircleMembersData>> for Circle
 }
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<CircleOr> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
+            .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<CircleOr> {}
+
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<CircleOr>> for CircleOr {
+    fn into_into_dart(self) -> FrbWrapper<CircleOr> {
+        self.into()
+    }
+}
+
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<CircleWithMembers> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
@@ -20011,6 +19640,21 @@ impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<
 
 impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<InternalErr>> for InternalErr {
     fn into_into_dart(self) -> FrbWrapper<InternalErr> {
+        self.into()
+    }
+}
+
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<MaybeCert> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
+            .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<MaybeCert> {}
+
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<MaybeCert>> for MaybeCert {
+    fn into_into_dart(self) -> FrbWrapper<MaybeCert> {
         self.into()
     }
 }
@@ -20317,36 +19961,6 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::db::CertificationSet>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::pgp::circles::CircleOr {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        match self {
-            crate::api::pgp::circles::CircleOr::Circle(field0) => {
-                [0.into_dart(), field0.into_into_dart().into_dart()].into_dart()
-            }
-            crate::api::pgp::circles::CircleOr::User(field0) => {
-                [1.into_dart(), field0.into_into_dart().into_dart()].into_dart()
-            }
-            crate::api::pgp::circles::CircleOr::App(field0) => {
-                [2.into_dart(), field0.into_into_dart().into_dart()].into_dart()
-            }
-            _ => {
-                unimplemented!("");
-            }
-        }
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::pgp::circles::CircleOr
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::pgp::circles::CircleOr>
-    for crate::api::pgp::circles::CircleOr
-{
-    fn into_into_dart(self) -> crate::api::pgp::circles::CircleOr {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::pgp::circles::CircleType {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
@@ -20449,33 +20063,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::db::KeyHandle {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::db::KeyHandle {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::db::KeyHandle> for crate::api::db::KeyHandle {
     fn into_into_dart(self) -> crate::api::db::KeyHandle {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::pgp::cert::MaybeCert {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        match self {
-            crate::api::pgp::cert::MaybeCert::Full { cert } => {
-                [0.into_dart(), cert.into_into_dart().into_dart()].into_dart()
-            }
-            crate::api::pgp::cert::MaybeCert::Fingerprint { fpr } => {
-                [1.into_dart(), fpr.into_into_dart().into_dart()].into_dart()
-            }
-            _ => {
-                unimplemented!("");
-            }
-        }
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::pgp::cert::MaybeCert
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::pgp::cert::MaybeCert>
-    for crate::api::pgp::cert::MaybeCert
-{
-    fn into_into_dart(self) -> crate::api::pgp::cert::MaybeCert {
         self
     }
 }
@@ -20805,20 +20392,6 @@ impl SseEncode for flutter_rust_bridge::for_generated::anyhow::Error {
     }
 }
 
-impl SseEncode for RustAutoOpaqueMoi<Circle> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Circle>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_encode(self), serializer);
-    }
-}
-
-impl SseEncode for RustAutoOpaqueMoi<CircleApp> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleApp>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_encode(self), serializer);
-    }
-}
-
 impl SseEncode for RustAutoOpaqueMoi<Lifetimeable<Result<CertParser<'static>>>> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -20847,13 +20420,6 @@ impl SseEncode for RustAutoOpaqueMoi<Lifetimeable<VisualKeyBuilder<'static>>> {
     }
 }
 
-impl SseEncode for RustAutoOpaqueMoi<PgpCertWithIds> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpCertWithIds>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_encode(self), serializer);
-    }
-}
-
 impl SseEncode for RustAutoOpaqueMoi<PgpImportBytes> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -20865,13 +20431,6 @@ impl SseEncode for RustAutoOpaqueMoi<PgpImportFile> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpImportFile>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_encode(self), serializer);
-    }
-}
-
-impl SseEncode for RustAutoOpaqueMoi<UserHandle> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<UserHandle>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_encode(self), serializer);
     }
 }
 
@@ -20936,6 +20495,13 @@ impl SseEncode for CircleMembersData {
     }
 }
 
+impl SseEncode for CircleOr {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
 impl SseEncode for CircleWithMembers {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -20954,6 +20520,13 @@ impl SseEncode for InternalErr {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InternalErr>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
+impl SseEncode for MaybeCert {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
     }
 }
 
@@ -21069,13 +20642,6 @@ impl SseEncode for Watcher {
     }
 }
 
-impl SseEncode for flutter_rust_bridge::DartOpaque {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <usize>::sse_encode(self.encode(), serializer);
-    }
-}
-
 impl SseEncode for std::collections::HashMap<String, crate::api::pgp::wot::path::GraphVertex> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -21175,6 +20741,17 @@ impl SseEncode
 }
 
 impl SseEncode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        let (ptr, size) = self.sse_encode_raw();
+        <usize>::sse_encode(ptr, serializer);
+        <i32>::sse_encode(size, serializer);
+    }
+}
+
+impl SseEncode
     for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleWithMembers>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -21228,6 +20805,17 @@ impl SseEncode
             Lifetimeable<VisualKeyBuilder<'static>>,
         >,
     >
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        let (ptr, size) = self.sse_encode_raw();
+        <usize>::sse_encode(ptr, serializer);
+        <i32>::sse_encode(size, serializer);
+    }
+}
+
+impl SseEncode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -21413,27 +21001,6 @@ impl SseEncode for std::collections::HashSet<crate::api::pgp::wot::path::GraphEd
     }
 }
 
-impl SseEncode for StreamSink<CircleEntry, flutter_rust_bridge::for_generated::SseCodec> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        unimplemented!("")
-    }
-}
-
-impl SseEncode for StreamSink<PgpCertWithIds, flutter_rust_bridge::for_generated::SseCodec> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        unimplemented!("")
-    }
-}
-
-impl SseEncode for StreamSink<String, flutter_rust_bridge::for_generated::SseCodec> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        unimplemented!("")
-    }
-}
-
 impl SseEncode for String {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -21483,29 +21050,6 @@ impl SseEncode for crate::api::db::CertificationSet {
             self.certifications,
             serializer,
         );
-    }
-}
-
-impl SseEncode for crate::api::pgp::circles::CircleOr {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        match self {
-            crate::api::pgp::circles::CircleOr::Circle(field0) => {
-                <i32>::sse_encode(0, serializer);
-                <RustAutoOpaqueMoi<Circle>>::sse_encode(field0, serializer);
-            }
-            crate::api::pgp::circles::CircleOr::User(field0) => {
-                <i32>::sse_encode(1, serializer);
-                <RustAutoOpaqueMoi<UserHandle>>::sse_encode(field0, serializer);
-            }
-            crate::api::pgp::circles::CircleOr::App(field0) => {
-                <i32>::sse_encode(2, serializer);
-                <RustAutoOpaqueMoi<CircleApp>>::sse_encode(field0, serializer);
-            }
-            _ => {
-                unimplemented!("");
-            }
-        }
     }
 }
 
@@ -21568,16 +21112,6 @@ impl SseEncode for i64 {
     }
 }
 
-impl SseEncode for isize {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        serializer
-            .cursor
-            .write_i64::<NativeEndian>(self as _)
-            .unwrap();
-    }
-}
-
 impl SseEncode for crate::api::db::KeyHandle {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -21607,12 +21141,32 @@ impl SseEncode for Vec<CircleEntry> {
     }
 }
 
+impl SseEncode for Vec<CircleOr> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <CircleOr>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<CircleWithMembers> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <CircleWithMembers>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<MaybeCert> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <MaybeCert>::sse_encode(item, serializer);
         }
     }
 }
@@ -21697,32 +21251,12 @@ impl SseEncode for Vec<crate::api::db::CertificationSet> {
     }
 }
 
-impl SseEncode for Vec<crate::api::pgp::circles::CircleOr> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::pgp::circles::CircleOr>::sse_encode(item, serializer);
-        }
-    }
-}
-
 impl SseEncode for Vec<crate::api::pgp::wot::path::GraphEdge> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::pgp::wot::path::GraphEdge>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::pgp::cert::MaybeCert> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::pgp::cert::MaybeCert>::sse_encode(item, serializer);
         }
     }
 }
@@ -21783,25 +21317,6 @@ impl SseEncode for Vec<(String, crate::api::pgp::wot::path::GraphVertex)> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <(String, crate::api::pgp::wot::path::GraphVertex)>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for crate::api::pgp::cert::MaybeCert {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        match self {
-            crate::api::pgp::cert::MaybeCert::Full { cert } => {
-                <i32>::sse_encode(0, serializer);
-                <RustAutoOpaqueMoi<PgpCertWithIds>>::sse_encode(cert, serializer);
-            }
-            crate::api::pgp::cert::MaybeCert::Fingerprint { fpr } => {
-                <i32>::sse_encode(1, serializer);
-                <RustAutoOpaqueMoi<UserHandle>>::sse_encode(fpr, serializer);
-            }
-            _ => {
-                unimplemented!("");
-            }
         }
     }
 }
@@ -21909,6 +21424,16 @@ impl SseEncode for Option<CircleHandle> {
     }
 }
 
+impl SseEncode for Option<CircleOr> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <CircleOr>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<NewsGroup> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -21935,16 +21460,6 @@ impl SseEncode for Option<UserHandle> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <UserHandle>::sse_encode(value, serializer);
-        }
-    }
-}
-
-impl SseEncode for Option<crate::api::pgp::circles::CircleOr> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <crate::api::pgp::circles::CircleOr>::sse_encode(value, serializer);
         }
     }
 }
@@ -22257,6 +21772,7 @@ mod io {
     use crate::api::pgp::*;
     use crate::api::PgpAppTrait;
     use crate::api::*;
+    use crate::circles::*;
     use crate::error::*;
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
@@ -22381,6 +21897,20 @@ mod io {
     }
 
     #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_kata_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCircleOr(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>>::increment_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_kata_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCircleOr(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>>::decrement_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_kata_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCircleWithMembers(
         ptr: *const std::ffi::c_void,
     ) {
@@ -22464,6 +21994,20 @@ mod io {
                 Lifetimeable<VisualKeyBuilder<'static>>,
             >,
         >::decrement_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_kata_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMaybeCert(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>>::increment_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_kata_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMaybeCert(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>>::decrement_strong_count(ptr as _);
     }
 
     #[unsafe(no_mangle)]
@@ -22728,6 +22272,7 @@ mod web {
     use crate::api::pgp::*;
     use crate::api::PgpAppTrait;
     use crate::api::*;
+    use crate::circles::*;
     use crate::error::*;
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
@@ -22854,6 +22399,20 @@ mod web {
     }
 
     #[wasm_bindgen]
+    pub fn rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCircleOr(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>>::increment_strong_count(ptr as _);
+    }
+
+    #[wasm_bindgen]
+    pub fn rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCircleOr(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CircleOr>>::decrement_strong_count(ptr as _);
+    }
+
+    #[wasm_bindgen]
     pub fn rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCircleWithMembers(
         ptr: *const std::ffi::c_void,
     ) {
@@ -22937,6 +22496,20 @@ mod web {
                 Lifetimeable<VisualKeyBuilder<'static>>,
             >,
         >::decrement_strong_count(ptr as _);
+    }
+
+    #[wasm_bindgen]
+    pub fn rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMaybeCert(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>>::increment_strong_count(ptr as _);
+    }
+
+    #[wasm_bindgen]
+    pub fn rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMaybeCert(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>>::decrement_strong_count(ptr as _);
     }
 
     #[wasm_bindgen]

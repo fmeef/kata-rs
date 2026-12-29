@@ -4,8 +4,8 @@ use convert_case::{Case, Casing};
 use proc_macro::TokenStream;
 use quote::{quote, ToTokens};
 use syn::{
-    parse_macro_input, AngleBracketedGenericArguments, DeriveInput, FnArg, GenericArgument, Ident,
-    ItemTrait, LitStr, Pat, PatType, PathArguments, PathSegment, Receiver, ReturnType, TraitItem,
+    parse_macro_input, parse_quote, AngleBracketedGenericArguments, DeriveInput, FnArg, GenericArgument, Ident,
+    ItemTrait, LitStr, Pat, PatType, PathArguments, PathSegment, Receiver, ReceiverKind, ReturnType, TraitItem,
     Type, TypePath, TypeReference,
 };
 
@@ -366,9 +366,19 @@ impl VecOr {
     }
 }
 
+// The type of a method receiver, with the `self` and `&self` shorthands expanded
+fn get_receiver_type(receiver: &Receiver) -> Type {
+    match &receiver.kind {
+        ReceiverKind::Value => parse_quote!(Self),
+        ReceiverKind::Reference(..) => parse_quote!(&Self),
+        ReceiverKind::Typed(_, ty) => ty.as_ref().clone(),
+        _ => panic!("unsupported self argument"),
+    }
+}
+
 fn get_fn_arg_type(arg: &FnArg, require: Option<&str>) -> VecOr {
     match arg {
-        syn::FnArg::Receiver(Receiver { ty, self_token, .. }) => match ty.as_ref() {
+        syn::FnArg::Receiver(receiver @ Receiver { self_token, .. }) => match &get_receiver_type(receiver) {
             Type::Path(TypePath { path, .. }) => {
                 if let Some(require) = require {
                     if !path.is_ident(require) {
@@ -496,7 +506,7 @@ pub fn dao(_attr: TokenStream, item: TokenStream) -> TokenStream {
                                             RetVal::Nullable(get_type_from_arguments(arguments))
                                         }
                                         _ => {
-                                            RetVal::One(Type::Path(TypePath { qself: None, path }))
+                                            RetVal::One(Type::Path(TypePath { attrs: Vec::new(), qself: None, path }))
                                         }
                                     }
                                 }

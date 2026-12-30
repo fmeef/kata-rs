@@ -1305,4 +1305,90 @@ mod test {
             assert!(!out.unwrap().get_members().is_empty());
         }
     }
+
+    /// The flutter CircleOr has a handwritten Serialize impl, the non-flutter one derives it.
+    /// Both must produce the same json.
+    #[cfg(feature = "flutter")]
+    #[test]
+    fn circle_or_json_matches_non_flutter() {
+        use crate::circles::CircleOr as PlainCircleOr;
+
+        let app = PgpApp::create(test_config("app")).unwrap();
+        let owner = app
+            .generate_key("test@example.com".to_owned())
+            .generate()
+            .unwrap()
+            .cert
+            .fingerprint;
+
+        let user = UserHandle::from_hex("9FCF6558AC4927F1E7A43D80317375B449854036").unwrap();
+        let circle = app
+            .create_circle_signed(owner.clone(), vec![CircleOr::from_user(user.clone())])
+            .unwrap();
+        let empty_app = app.create_app(&owner, "empty".to_owned()).unwrap();
+        let mut circle_app = app.create_app(&owner, "test".to_owned()).unwrap();
+        circle_app.add_user(&user, MemberTag::Merge).unwrap();
+        circle_app
+            .add_circle(&circle, MemberTag::Overwrite)
+            .unwrap();
+        circle_app.add_user(&owner, MemberTag::Delete).unwrap();
+        assert_eq!(circle_app.inner.children.len(), 3);
+
+        for (variant, flutter, plain) in [
+            (
+                "User",
+                CircleOr::from_user(user.clone()),
+                PlainCircleOr::User(user),
+            ),
+            (
+                "Circle",
+                CircleOr::from_circle(circle.clone()),
+                PlainCircleOr::Circle(circle),
+            ),
+            (
+                "empty App",
+                CircleOr::from_app(empty_app.clone()),
+                PlainCircleOr::App(empty_app),
+            ),
+            (
+                "App",
+                CircleOr::from_app(circle_app.clone()),
+                PlainCircleOr::App(circle_app),
+            ),
+        ] {
+            let flutter = serde_json::to_string(&flutter).unwrap();
+            let plain = serde_json::to_string(&plain).unwrap();
+            assert_eq!(flutter, plain, "{variant} json differs");
+        }
+    }
+
+    #[test]
+    fn app_children_json_round_trip() {
+        use crate::api::pgp::circles::app::CircleAppInner;
+
+        let app = PgpApp::create(test_config("app")).unwrap();
+        let owner = app
+            .generate_key("test@example.com".to_owned())
+            .generate()
+            .unwrap()
+            .cert
+            .fingerprint;
+        let v = UserHandle::from_hex("9FCF6558AC4927F1E7A43D80317375B449854036").unwrap();
+        let u = UserHandle::from_hex("9FCF6558AC4927F1E7A43D80317375B449854037").unwrap();
+
+        let mut circle_app = app.create_app(&owner, "test".to_owned()).unwrap();
+        circle_app.add_user(&v, MemberTag::Merge).unwrap();
+        circle_app.add_user(&u, MemberTag::Delete).unwrap();
+
+        let json = serde_json::to_string(&circle_app.inner).unwrap();
+        let out: CircleAppInner = serde_json::from_str(&json).unwrap();
+        assert_eq!(out.children.len(), 2);
+        assert_eq!(out.children, circle_app.inner.children);
+        assert_eq!(out.name, circle_app.inner.name);
+        assert_eq!(out.sig, circle_app.inner.sig);
+        assert_eq!(
+            out.owner.fingerprint(),
+            circle_app.inner.owner.fingerprint()
+        );
+    }
 }

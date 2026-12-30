@@ -3,7 +3,8 @@
 
 use lazy_static::lazy_static;
 pub mod api;
-#[cfg(not(feature = "flutter"))]
+// Also built for flutter tests, which compare its serialized form with the flutter CircleOr
+#[cfg(any(test, not(feature = "flutter")))]
 pub(crate) mod circles;
 pub(crate) mod db_helpers;
 pub(crate) mod error;

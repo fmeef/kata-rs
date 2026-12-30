@@ -2,6 +2,8 @@ use anyhow::anyhow;
 use flutter_rust_bridge::frb;
 use sequoia_cert_store::Store;
 use sequoia_openpgp::Fingerprint;
+#[cfg(feature = "flutter")]
+use serde::ser::SerializeMap;
 
 use crate::api::db::store::{CertDao, OnlyIdType};
 use crate::api::pgp::cert::MaybeCert;
@@ -35,7 +37,7 @@ use std::{collections::BTreeMap, hash::Hash};
 pub mod app;
 pub mod circle;
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[frb(opaque)]
 pub struct CircleHandle {
     pub id: UserHandle,
@@ -154,6 +156,36 @@ pub enum CircleOr {
     Circle(RustAutoOpaque<Circle>),
     User(RustAutoOpaque<UserHandle>),
     App(RustAutoOpaque<CircleApp>),
+}
+
+#[cfg(feature = "flutter")]
+impl Serialize for CircleOr {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::Error;
+        match self {
+            Self::Circle(s) => serializer.serialize_newtype_variant(
+                "CircleOr",
+                0,
+                "Circle",
+                &*s.try_read().map_err(|e| S::Error::custom(e))?,
+            ),
+            Self::User(u) => serializer.serialize_newtype_variant(
+                "CircleOr",
+                1,
+                "User",
+                &*u.try_read().map_err(|e| S::Error::custom(e))?,
+            ),
+            Self::App(a) => serializer.serialize_newtype_variant(
+                "CircleOr",
+                2,
+                "App",
+                &*a.try_read().map_err(|e| S::Error::custom(e))?,
+            ),
+        }
+    }
 }
 
 impl PartialEq for CircleOr {

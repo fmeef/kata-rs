@@ -72,7 +72,7 @@ impl MemberTag {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum MaybeDeleted {
     Member(CircleHandle),
     Deleted(CircleHandle),
@@ -138,7 +138,7 @@ impl MaybeDeleted {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[frb(non_opaque)]
 pub struct AppMember {
     pub member: MaybeDeleted,
@@ -153,7 +153,7 @@ lazy_static! {
     };
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[frb(opaque)]
 pub(crate) struct CircleAppInner {
     pub(crate) owner: UserHandle,
@@ -162,10 +162,11 @@ pub(crate) struct CircleAppInner {
     pub(crate) sig: Vec<u8>,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize)]
 #[frb(opaque)]
 pub struct CircleApp {
     pub(crate) inner: CircleAppInner,
+    #[serde(skip)]
     pub(crate) pgp: PgpApp,
 }
 

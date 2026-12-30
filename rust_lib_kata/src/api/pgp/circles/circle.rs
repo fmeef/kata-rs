@@ -92,7 +92,7 @@ pub struct CircleAuthor {
 //     }
 // }
 
-#[derive(Debug, Clone, PartialEq, PartialOrd, Eq, Ord)]
+#[derive(Debug, Clone, PartialEq, PartialOrd, Eq, Ord, Serialize, Deserialize)]
 #[frb(opaque)]
 pub(crate) struct CircleInner {
     pub(crate) author: Option<CircleAuthor>,
@@ -100,10 +100,11 @@ pub(crate) struct CircleInner {
     pub(crate) id: UserHandle,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize)]
 #[frb(opaque)]
 pub struct Circle {
     pub(crate) inner: CircleInner,
+    #[serde(skip)]
     pub(crate) app: PgpApp,
 }
 
